@@ -1,8 +1,7 @@
-路径结构统一按照：
-/框架名/开发环境/管理对象/实际配置名即模块名--value，之所以会有模块这一分类，是考虑到某些功能的稳定性要求很高并且量大，有可能需要独立的ssdb实例。
-如redis:/lcp/dev/redis/redis-cluster-1
+路径结构统一按照：/框架名/开发环境/管理对象/实际配置名即模块名--value，之所以会有模块这一分类，是考虑到某些功能的稳定性要求很高并且量大，有可能需要独立的ssdb实例。如redis:/lcp/dev/ssdb/lcp_app_init。
 
 # (1).ssdb配置：
+
 1.路径：
 
 /lcp/dev/ssdb/lcp_app_init，含义是lcp系统下的开发环境。lcp_app_init是存储每个客户端的信息。
