@@ -3,9 +3,13 @@
 如redis:/lcp/dev/redis/redis-cluster-1
 
 # (1).ssdb配置：
-1.路径：/lcp/dev/ssdb/lcp_app_init，含义是lcp系统下的开发环境。lcp_app_init是存储每个客户端的信息。
+1.路径：
 
-2.内容：{"ip":"123.57.204.187","port":"8888","timeout":"200","cfg":{"maxActive":"100","testWhileIdle":true}}
+/lcp/dev/ssdb/lcp_app_init，含义是lcp系统下的开发环境。lcp_app_init是存储每个客户端的信息。
+
+2.内容：
+
+{"ip":"123.57.204.187","port":"8888","timeout":"200","cfg":{"maxActive":"100","testWhileIdle":true}}
 
 # (2).ssdb集群配置：
 
