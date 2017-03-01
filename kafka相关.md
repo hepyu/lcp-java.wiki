@@ -6,6 +6,8 @@
 
 3.http://blog.csdn.net/ouyang111222/article/details/51094912
 
+4.
+
 
 # (1).kafka单节点安装
 
@@ -135,7 +137,90 @@ replica.fetch.max.bytes=5242880
 
 zookeeper.connect=192.168.7.100:12181,192.168.7.101:12181,192.168.7.107:12181
 
-# (3).基本概念
+# (3).kafka在zookeeper中一些存储结构
+
+## 1.Broker node 注册
+
+当一个kafka broker启动后,会向zookeeper注册自己的节点信息，该节点为一个临时节点，当当broker断开和zookeeper的连接时，其临时节点将会被删除。
+
+其路径为:
+
+/broker/ids/[0...N] 
+
+其中[0..N]表示broker id（broker id唯一，不可以重复）,znode的值为对应broker的相关信息，如下：
+
+{
+    "jmx_port": -1, //JMX的端口号
+    "timestamp": "1460082147315",//broker启动的时间戳
+    "host": "xx.xxx.xxx.xxx",//host
+    "version": 1,//默认的版本
+    "port": 9092  //broker进程的对外监听的端口号
+}
+
+## 2 Broker Topic 注册
+
+当一个broker启动时,会向zookeeper注册自己持有的topic和partitions信息。 
+其路径为：
+
+/broker/topics/[topic]/partitions/[0...N] 
+
+其中[0..N]表示partition索引号。其zonode下的信息如下：
+
+{
+    "controller_epoch": 17,//中央控制器的总的选举次数
+    "leader": 0,  //此partition的broker leader的id
+    "version": 1, //默认版本号
+    "leader_epoch": 1,//此partition的leader选举的次数
+    "isr": [
+        0
+    ]    //同步副本组brokerId顺序列表
+}
+
+## 3 Consumer id 注册
+
+在kafka consumer的配置参数中有：
+
+ #消费者的ID，若是没有设置的话，会自增
+
+consumer.id
+
+当然，consumer id也可以手动设置。 
+
+在zookeeper查看相关consumer id的注册信息，其路径如下：
+
+/consumers/[group_id]/ids/[consumer_id]
+
+这仍然是一个临时的znode,此节点的值为格式如下：
+
+{
+    "version": 1,
+    "subscription": {
+        "user11": 1
+    },
+    "pattern": "static",
+    "timestamp": "1460083658252"
+}
+
+{“topic_name”:#streams…},即表示此consumer目前所消费的topic + partitions列表。
+
+## 4 Consumer offset 跟踪
+
+用来跟踪每个consumer group目前所消费的partition中最大的offset。
+
+其路径为：
+
+/consumers/[group_id]/offsets/[topic]/[partition_id]
+
+此znode为永久节点,可以看出offset跟group_id有关,以表明当group中一个消费者失效,其他consumer可以继续消费。
+
+
+##5 Partition Owner 注册
+
+用来标记partition被哪个consumer消费，为临时节点。 
+
+/consumers/[group_id]/owners/[topic]/[partition_id]
+
+# (4).基本概念
 
 Kafka是一个开源的，分布式的，高吞吐量的消息系统。随着Kafka的版本迭代，日趋成熟。大家对它的使用也逐步从日志系统衍生到其他关键业务领域。特别是其超高吞吐量的特性，在互联网领域，使用越来越广泛，生态系统也越来的完善。同时，其设计思路也是其他消息中间件重要的设计参考。
 
