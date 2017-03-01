@@ -2,6 +2,10 @@
 
 1.http://www.cnblogs.com/haoxinyue/p/5723986.html
 
+2.http://www.cnblogs.com/luotianshuai/p/5206662.html
+
+3.http://blog.csdn.net/ouyang111222/article/details/51094912
+
 
 # (1).kafka单节点安装
 
