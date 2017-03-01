@@ -113,13 +113,13 @@ zookeeper.connect=192.168.7.100:12181,192.168.7.101:12181,192.168.7.107:1218 #�
 
 ## 2.上面是参数的解释，实际的修改项为：
 
-#broker.id=0  每台服务器的broker.id都不能相同
+ #broker.id=0  每台服务器的broker.id都不能相同
 
-#hostname
+ #hostname
 
 host.name=192.168.7.100
 
-#在log.retention.hours=168 下面新增下面三项
+ #在log.retention.hours=168 下面新增下面三项
 
 message.max.byte=5242880
 
@@ -127,7 +127,7 @@ default.replication.factor=2
 
 replica.fetch.max.bytes=5242880
 
-#设置zookeeper的连接端口
+ #设置zookeeper的连接端口
 
 zookeeper.connect=192.168.7.100:12181,192.168.7.101:12181,192.168.7.107:12181
 
