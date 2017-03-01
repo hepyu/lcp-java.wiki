@@ -1,3 +1,8 @@
+参考文章：
+
+1.http://www.cnblogs.com/haoxinyue/p/5723986.html
+
+
 # (1).kafka单节点安装
 
 ## 1.安装JAVA JDK
@@ -85,3 +90,9 @@ Kafka的运行架构如下图，各组件之间通过TCP协议通信：
 ## Partition：
 
 分区，或者说分组。分组是Kafka提升吞吐量的一个关键设计。这样可以让消费者多线程并行接收消息。创建Topic时可指定Parition数量。一个Topic可以分为多个Partition，也可以只有一个Partition。每一个Partition是一个有序的，不可变的消息序列。每一个消息在各自的Partition中有唯一的ID。这些ID是有序的。称之为offset，offset在不同的Partition中是可以重复的，但是在一个Partition中是不可能重复的。越大的offset的消息是最新的。Kafka只保证在每个Partition中的消息是有序的，就会带来一个问题，即如果一个Consumer在不同的Partition中获取消息，那么消息的顺序也许是和Producer发送到Kafka中的消息的顺序是不一致的。
+
+![](http://kafka.apache.org/images/log_anatomy.png?_=5723986)
+
+如果是多Partition，生产者在把消息放到Topic中时，可以决定放到哪一个Patition。这个可以使用简单的轮训方法，也可以使用一些Hash算法。
+
+一个Topic的多个Partition可以分布式部署在不同的Server上，一个Kafka集群。配置项为：num.partitions，默认是1。每一个Partition也可以在Broker上复制多分，用来做容错。
