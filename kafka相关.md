@@ -59,3 +59,21 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 ## 6.启动kafka:
 
 bin/kafka-server-start.sh config/server.properties
+
+# (2).基本概念
+
+Topic：
+
+主题，或者说是一类消息。类似于RabbitMQ中的queue。可以理解为一个队列。
+
+Broker：
+
+一个Kafka服务称之为Broker。Kafka可以集群部署，每一个Kafka部署就是一个Broker。
+
+Producer & Consumer：
+
+生产者和消费者。一般消息系统都有生产者和消费者的概念。生产者产生消息，即把消息放入Topic中，而消费者则从Topic中获取消息处理。一个生产者可以向多个Topic发送消息，一个消费者也可以同时从几个Topic接收消息。同样的，一个Topic也可以被多个消费者来接收消息。
+
+Partition：
+
+分区，或者说分组。分组是Kafka提升吞吐量的一个关键设计。这样可以让消费者多线程并行接收消息。创建Topic时可指定Parition数量。一个Topic可以分为多个Partition，也可以只有一个Partition。每一个Partition是一个有序的，不可变的消息序列。每一个消息在各自的Partition中有唯一的ID。这些ID是有序的。称之为offset，offset在不同的Partition中是可以重复的，但是在一个Partition中是不可能重复的。越大的offset的消息是最新的。Kafka只保证在每个Partition中的消息是有序的，就会带来一个问题，即如果一个Consumer在不同的Partition中获取消息，那么消息的顺序也许是和Producer发送到Kafka中的消息的顺序是不一致的。
