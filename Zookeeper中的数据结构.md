@@ -27,3 +27,12 @@ producer配置：
 "value.serializer": "org.apache.kafka.common.serialization.StringSerializer"}
 
 /lcp/dev/kafka/common/consumer
+{
+  "bootstrap.servers": "",
+  "group.id": "12",
+  "enable.auto.commit": "true",
+  "auto.commit.interval.ms": 1000,
+  "session.timeout.ms":30000,
+  "key.serializer": "org.apache.kafka.common.serialization.StringSerializer",
+  "value.serializer": "org.apache.kafka.common.serialization.StringSerializer"
+}
