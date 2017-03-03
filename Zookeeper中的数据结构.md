@@ -21,14 +21,26 @@
 /lcp/dev/kafka/common
 
 2.内容：
+
 producer配置：
+
 /lcp/dev/kafka/common/producer
-{"bootstrap.servers":"", "acks":"0", "retries":0, "batch.size":16384,  key.serializer":"org.apache.kafka.common.serialization.StringSerializer", 
-"value.serializer": "org.apache.kafka.common.serialization.StringSerializer"}
+
+{
+ "bootstrap.servers":"ip1:port1,ip2:prot2,ip3:port3", 
+ "acks":"0", 
+ "retries":0, 
+ "batch.size":16384,  
+ "key.serializer":"org.apache.kafka.common.serialization.StringSerializer", 
+ "value.serializer": "org.apache.kafka.common.serialization.StringSerializer"
+}
+
+consumer配置：
 
 /lcp/dev/kafka/common/consumer
+
 {
-  "bootstrap.servers": "",
+  "bootstrap.servers": "ip1:port1,ip2:prot2,ip3:port3",
   "group.id": "12",
   "enable.auto.commit": "true",
   "auto.commit.interval.ms": 1000,
