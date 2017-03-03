@@ -14,14 +14,16 @@
 
 # (2).ssdb集群配置：
 
-# (3).kafka单节点配置：
+# (3).kafka集群配置：
 
 1.路径：
 
-/lcp/dev/kafka/single-node-example
+/lcp/dev/kafka/common
 
 2.内容：
+producer配置：
+/lcp/dev/kafka/common/producer
+{"bootstrap.servers":"", "acks":"0", "retries":0, "batch.size":16384,  key.serializer":"org.apache.kafka.common.serialization.StringSerializer", 
+"value.serializer": "org.apache.kafka.common.serialization.StringSerializer"}
 
-
-
-# (4).kafka集群配置：
+/lcp/dev/kafka/common/consumer
