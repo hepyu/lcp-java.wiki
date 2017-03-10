@@ -141,8 +141,6 @@ max_allowed_packet = 1M
 
 table_open_cache = 64
 
-#skip-grant-tables
-
 sort_buffer_size = 512K
 
 net_buffer_length = 8K
