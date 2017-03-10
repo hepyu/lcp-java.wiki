@@ -244,10 +244,50 @@ mysql> show master status;
 
 1 row in set (0.00 sec)
 
+##2.配置slave：
+
+Slave的配置与master类似，你同样需要重启slave的MySQL。如下：
+
+log_bin           = mysql-bin
+
+server_id         = 2
+
+relay_log         = mysql-relay-bin
+
+log_slave_updates = 1
+
+read_only         = 1
+
+server_id是必须的，而且唯一。slave没有必要开启二进制日志，但是在一些情况下，必须设置，例如，如果slave为其它slave的master，必须设置bin_log。在这里，我们开启了二进制日志，而且显示的命名(默认名称为hostname，但是，如果hostname改变则会出现问题)。
+
+relay_log配置中继日志，log_slave_updates表示slave将复制事件写进自己的二进制日志(后面会看到它的用处)。
+
+有些人开启了slave的二进制日志，却没有设置log_slave_updates，然后查看slave的数据是否改变，这是一种错误的配置。所以，尽量使用read_only，它防止改变数据(除了特殊的线程)。但是，read_only并是很实用，特别是那些需要在slave上创建表的应用。
+
 #(other).other:
 
 ##1.mysql登录方式：
 
 mysql -uuser -hhost -Pport  -ppassword
 
-mysql --socket=/tmp/mysql-3307.sock --port=3307 -p
+mysql --socket=/tmp/mysql-3307.sock -p
+
+##2.使用mysqld_multi start  启动了多个mysql实例，但是mysqld_multi stop 却不能停止，为啥呢？因为你还没有授权呢。
+
+/usr/local/mysql/bin/mysqld_multi stop  
+
+但是默认是停不掉的，需要我们做一个授权
+
+grant shutdown on *.* to 'username'@'localhost' identified by 'password'
+
+另外还需要在my.cnf配置文件中加上：
+
+[mysqld_multi]
+
+mysqld = /usr/local/mysql/bin/mysqld_safe
+
+mysqladmin = /usr/local/mysql/bin/mysqladmin
+
+user = username
+
+password = password
