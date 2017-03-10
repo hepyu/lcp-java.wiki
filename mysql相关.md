@@ -60,91 +60,149 @@ chkconfig --list mysqld　← 确认MySQL自启动
 
 1.mysqld_multi方式：
 
-[client]  
+[mysqld_multi]
 
-port=3306  
+mysqld=/usr/local/mysql/bin/mysqld_safe
 
-socket=/tmp/mysql.sock  
+mysqladmin = /usr/local/mysql/bin/mysqladmin
 
- 
+[mysqld3306]
 
-[mysqld_multi]  
+port            = 3306
 
-mysqld = /usr/local/mysql/bin/mysqld_safe  
+socket          = /tmp/mysql-3306.sock
 
-mysqladmin = /usr/local/mysql/bin/mysqladmin  
+basedir=/usr/local/mysql
 
-log = /data/mysql/mysqld_multi.log  
+datadir = /usr/local/mysql/var
 
- 
+skip-external-locking
 
-[mysqld]  
+max_connections = 1000
 
-user=mysql  
+key_buffer_size = 16M
 
-basedir = /usr/local/mysql  
+max_allowed_packet = 1M
 
-sql_mode=NO_ENGINE_SUBSTITUTION,STRICT_TRANS_TABLES  
+table_open_cache = 64
 
- 
+sort_buffer_size = 512K
 
-[mysqld3306]  
+net_buffer_length = 8K
 
-mysqld=mysqld  
+read_buffer_size = 256K
 
-mysqladmin=mysqladmin  
+read_rnd_buffer_size = 512K
 
-datadir=/data/mysql/mysql_3306/data  
+myisam_sort_buffer_size = 8M
 
-port=3306  
+log-bin=mysql-bin
 
-server_id=3306  
+binlog_format=mixed
 
-socket=/tmp/mysql_3306.sock  
+server-id       = 3306
 
-log-output=file  
+innodb_data_home_dir = /usr/local/mysql/var
 
-slow_query_log = 1  
+innodb_data_file_path = ibdata1:10M:autoextend
 
-long_query_time = 1  
+innodb_log_group_home_dir = /usr/local/mysql/var
 
-slow_query_log_file = /data/mysql/mysql_3306/log/slow.log  
+innodb_buffer_pool_size = 16M
 
-log-error = /data/mysql/mysql_3306/log/error.log  
+innodb_additional_mem_pool_size = 2M
 
-binlog_format = mixed  
+innodb_log_file_size = 5M
 
-log-bin = /data/mysql/mysql_3306/log/mysql3306_bin  
+innodb_log_buffer_size = 8M
 
-   
+innodb_flush_log_at_trx_commit = 1
 
-[mysqld3307]  
+innodb_lock_wait_timeout = 50
 
-mysqld=mysqld  
 
-mysqladmin=mysqladmin  
+[mysqld3307]
 
-datadir=/data/mysql/mysql_3307/data  
+port            = 3307
 
-port=3307  
+socket          = /tmp/mysql-3307.sock
 
-server_id=3307  
+basedir=/usr/local/mysql
 
-socket=/tmp/mysql_3307.sock  
+datadir = /data/apps/mysql3307/data
 
-log-output=file  
+skip-external-locking
 
-slow_query_log = 1  
+max_connections = 1000
 
-long_query_time = 1  
+key_buffer_size = 16M
 
-slow_query_log_file = /data/mysql/mysql_3307/log/slow.log  
+max_allowed_packet = 1M
 
-log-error = /data/mysql/mysql_3307/log/error.log  
+table_open_cache = 64
 
-binlog_format = mixed  
+#skip-grant-tables
 
-log-bin = /data/mysql/mysql_3307/log/mysql3307_bin
+sort_buffer_size = 512K
+
+net_buffer_length = 8K
+
+read_buffer_size = 256K
+
+read_rnd_buffer_size = 512K
+
+myisam_sort_buffer_size = 8M
+
+log-bin=mysql-bin
+
+binlog_format=mixed
+
+server-id       = 3307
+
+innodb_data_home_dir = /data/apps/mysql3307/data
+
+innodb_data_file_path = ibdata1:10M:autoextend
+
+innodb_log_group_home_dir = /data/apps/mysql3307/data
+
+innodb_buffer_pool_size = 16M
+
+innodb_additional_mem_pool_size = 2M
+
+innodb_log_file_size = 5M
+
+innodb_log_buffer_size = 8M
+
+innodb_flush_log_at_trx_commit = 1
+
+innodb_lock_wait_timeout = 50
+
+[mysqldump]
+
+quick
+
+max_allowed_packet = 16M
+
+[mysql]
+
+no-auto-rehash
+
+[myisamchk]
+
+key_buffer_size = 20M
+
+sort_buffer_size = 20M
+
+read_buffer = 2M
+
+write_buffer = 2M
+
+[mysqlhotcopy]
+
+interactive-timeout
+
+expire_logs_days = 10
+
 
 2.常见错误：
 
