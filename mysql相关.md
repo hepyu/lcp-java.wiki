@@ -58,24 +58,102 @@ chkconfig --list mysqld　← 确认MySQL自启动
 
 #(2).部署多个Mysql实例：
 
-采用独立配置文件方式。
+1.mysqld_multi方式：
 
-假设该服务器上有一原有mysql实例，其basedir为/usr/local/mysql, 其数据目录为/usr/local/mysql/data,配置文件为/etc/my.cnf
+[client]  
 
-mkdir /opt/mysql3308
+port=3306  
 
-cp –rfp /usr/local/mysql/data/* /opt/mysql3308/data
+socket=/tmp/mysql.sock  
 
-假设这个新建的实例其数据目录放在/opt/mysql3308/data
+ 
 
-因测试原因，将原有mysql一实例的mysql数据库拷贝到/opt/mysql3308下，这样此新增实例就不需要运行mysql_install_db这一步了。
+[mysqld_multi]  
 
-chown –R mysql:mysql /opt/mysql3308/data
+mysqld = /usr/local/mysql/bin/mysqld_safe  
 
-或者：
+mysqladmin = /usr/local/mysql/bin/mysqladmin  
 
-usr/local/mysql/scripts/mysql_install_db--user=mysql --basedir=/usr/local/mysql --datadir=/opt/mysql3308/data
+log = /data/mysql/mysqld_multi.log  
 
-启动命令：
+ 
 
-**/bin/sh /usr/local/mysql/bin/mysqld_safe --datadir=/data/apps/mysql3307/data --pid-file=/data/apps/mysql3307/mysql3307.pid --defaults-file=/data/apps/mysql3307/my-3307.cnf --port=3308 &**
+[mysqld]  
+
+user=mysql  
+
+basedir = /usr/local/mysql  
+
+sql_mode=NO_ENGINE_SUBSTITUTION,STRICT_TRANS_TABLES  
+
+ 
+
+[mysqld3306]  
+
+mysqld=mysqld  
+
+mysqladmin=mysqladmin  
+
+datadir=/data/mysql/mysql_3306/data  
+
+port=3306  
+
+server_id=3306  
+
+socket=/tmp/mysql_3306.sock  
+
+log-output=file  
+
+slow_query_log = 1  
+
+long_query_time = 1  
+
+slow_query_log_file = /data/mysql/mysql_3306/log/slow.log  
+
+log-error = /data/mysql/mysql_3306/log/error.log  
+
+binlog_format = mixed  
+
+log-bin = /data/mysql/mysql_3306/log/mysql3306_bin  
+
+   
+
+[mysqld3307]  
+
+mysqld=mysqld  
+
+mysqladmin=mysqladmin  
+
+datadir=/data/mysql/mysql_3307/data  
+
+port=3307  
+
+server_id=3307  
+
+socket=/tmp/mysql_3307.sock  
+
+log-output=file  
+
+slow_query_log = 1  
+
+long_query_time = 1  
+
+slow_query_log_file = /data/mysql/mysql_3307/log/slow.log  
+
+log-error = /data/mysql/mysql_3307/log/error.log  
+
+binlog_format = mixed  
+
+log-bin = /data/mysql/mysql_3307/log/mysql3307_bin
+
+2.常见错误：
+
+2.1.1.FATAL ERROR: Tried to use mysqladmin in group [mysqld1],
+but no mysqladmin binary was found.Please add "mysqladmin=..."
+in group [mysqld_multi], or in group [mysqld1].
+
+解决办法：
+
+echo 'export PATH=$PATH:/usr/local/mysql/bin' >>  /etc/profile 
+
+source /etc/profile
