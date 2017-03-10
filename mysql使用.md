@@ -71,3 +71,7 @@ cp –rfp /usr/local/mysql/data/* /opt/mysql3308/data
 因测试原因，将原有mysql一实例的mysql数据库拷贝到/opt/mysql3308下，这样此新增实例就不需要运行mysql_install_db这一步了。
 
 chown –R mysql:mysql /opt/mysql3308/data
+
+启动命令：
+
+/bin/sh /usr/local/mysql/bin/mysqld_safe --datadir=/data/apps/mysql3307/data --pid-file=/data/apps/mysql3307/mysql3307.pid
