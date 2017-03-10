@@ -213,3 +213,11 @@ in group [mysqld_multi], or in group [mysqld1].
 echo 'export PATH=$PATH:/usr/local/mysql/bin' >>  /etc/profile 
 
 source /etc/profile
+
+#(other).other:
+
+##1.mysql登录方式：
+
+mysql -uuser -hhost -Pport  -ppassword
+
+mysql -uuser --socket=/data/mysqldb/mysql2/mysql2.sock
