@@ -58,7 +58,7 @@ chkconfig --list mysqld　← 确认MySQL自启动
 
 #(2).部署多个Mysql实例：
 
-1.mysqld_multi方式：
+##1.mysqld_multi方式：
 
 [mysqld_multi]
 
@@ -202,9 +202,9 @@ interactive-timeout
 expire_logs_days = 10
 
 
-2.常见错误：
+##2.常见错误：
 
-2.1.1.FATAL ERROR: Tried to use mysqladmin in group [mysqld1],
+###2.1.1.FATAL ERROR: Tried to use mysqladmin in group [mysqld1],
 but no mysqladmin binary was found.Please add "mysqladmin=..."
 in group [mysqld_multi], or in group [mysqld1].
 
