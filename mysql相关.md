@@ -307,3 +307,5 @@ mysqladmin = /usr/local/mysql/bin/mysqladmin
 user = username
 
 password = password
+
+#3.如果slave还在处理同步Log,此时用mysqld_mutli stop是杀不了slave的，必须等处理完后才能stop成功。
