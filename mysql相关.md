@@ -246,7 +246,7 @@ mysql> show master status;
 
 ##2.配置slave：
 
-Slave的配置与master类似，你同样需要重启slave的MySQL。如下：
+###2.1.Slave的配置与master类似，你同样需要重启slave的MySQL。如下：
 
 log_bin           = mysql-bin
 
@@ -263,6 +263,22 @@ server_id是必须的，而且唯一。slave没有必要开启二进制日志，
 relay_log配置中继日志，log_slave_updates表示slave将复制事件写进自己的二进制日志(后面会看到它的用处)。
 
 有些人开启了slave的二进制日志，却没有设置log_slave_updates，然后查看slave的数据是否改变，这是一种错误的配置。所以，尽量使用read_only，它防止改变数据(除了特殊的线程)。但是，read_only并是很实用，特别是那些需要在slave上创建表的应用。
+
+###2.启动slave：
+
+接下来就是让slave连接master，并开始重做master二进制日志中的事件。你不应该用配置文件进行该操作，而应该使用CHANGE MASTER TO语句，该语句可以完全取代对配置文件的修改，而且它可以为slave指定不同的master，而不需要停止服务器。如下：
+
+mysql> CHANGE MASTER TO MASTER_HOST='10.51.60.209',
+    -> MASTER_USER='root',
+    -> MASTER_PASSWORD='111111',
+    -> MASTER_LOG_FILE='mysql-bin.000001',
+    -> MASTER_LOG_POS=0;
+
+为了开始复制，你可以运行：
+
+mysql> START SLAVE;
+
+运行SHOW SLAVE STATUS查看输出结果。
 
 #(other).other:
 
