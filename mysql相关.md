@@ -74,4 +74,4 @@ chown –R mysql:mysql /opt/mysql3308/data
 
 启动命令：
 
-**/bin/sh /usr/local/mysql/bin/mysqld_safe --datadir=/data/apps/mysql3307/data --pid-file=/data/apps/mysql3307/mysql3307.pid --defaults-file=/data/apps/mysql3307/my-3307.cnf**
+**/bin/sh /usr/local/mysql/bin/mysqld_safe --datadir=/data/apps/mysql3307/data --pid-file=/data/apps/mysql3307/mysql3307.pid --defaults-file=/data/apps/mysql3307/my-3307.cnf &**
