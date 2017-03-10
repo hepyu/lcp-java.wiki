@@ -220,4 +220,4 @@ source /etc/profile
 
 mysql -uuser -hhost -Pport  -ppassword
 
-mysql -uuser --socket=/data/mysqldb/mysql2/mysql2.sock
+mysql --socket=/tmp/mysql-3307.sock --port=3307 -p
