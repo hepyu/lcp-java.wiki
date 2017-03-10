@@ -214,6 +214,30 @@ echo 'export PATH=$PATH:/usr/local/mysql/bin' >>  /etc/profile
 
 source /etc/profile
 
+#(3).master-slave配置：
+
+##1.配置master
+
+接下来对master进行配置，包括打开二进制日志，指定唯一的servr ID。例如，在配置文件加入如下值：
+
+server-id=3306
+
+log-bin=mysql-bin
+
+server-id：3306   为主服务器A的ID值
+
+log-bin：二进制变更日值
+
+重启master，运行SHOW MASTER STATUS，输出如下：
+
+mysql> show master status;
++------------------+----------+--------------+------------------+
+| File             | Position | Binlog_Do_DB | Binlog_Ignore_DB |
++------------------+----------+--------------+------------------+
+| mysql-bin.000008 |      192 |              |                  |
++------------------+----------+--------------+------------------+
+1 row in set (0.00 sec)
+
 #(other).other:
 
 ##1.mysql登录方式：
