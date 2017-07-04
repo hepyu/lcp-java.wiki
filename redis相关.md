@@ -85,7 +85,7 @@ stdout_logfile = /data/logs/supervisord/%(program_name)s.log
 
 # (2).redis集群&配置
 
-##1.setup:
+## 1.setup:
 
 首先下载redis3.x版本，之前的不支持集群
 
@@ -111,7 +111,7 @@ appendonly yes   //存储方式，aof，将写操作记录保存到日志中
 
 查看redis情况，命令：ps -ef|grep redis
 
-##2.集群管理 
+## 2.集群管理 
 
 redis cluster的集群管理功能没有写到redis代码中，而是用redis-trib的管理脚本，redis-trib依赖ruby和rubygems以及redis的扩展，所以正式建立集群之前要把这三个装上。
 
@@ -131,11 +131,11 @@ gem install redis
 
 可以查看集群状态，命令 ./redis-trib.rb check 127.0.0.1:7000  //这里可以是集群中的任意一个端口
 
-##3.常用命令：
+## 3.常用命令：
 
-### 1>.接下来就是连接集群了，redis-cli是默认客户端工具，-c是连接集群
+### 1>.接下来就是连接集群了
 
-./redis-cli -h localhost -c -p 7001 登录cluster集群中的7001实例。
+./redis-cli -h localhost -c -p 7001 登录cluster集群中的7001实例。redis-cli是默认客户端工具，-c是连接集群
 
 ### 2>.检查此实例状态
 
