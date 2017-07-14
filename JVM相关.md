@@ -1,5 +1,5 @@
 
-(1).启动命令行
+(1).G1收集器
 
 java -Dspring.profiles.active=tw06 -Dlcp.adfacade.s_ab=detailDownload_000 -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -Dlogging.level.com.xunlei.xlmc=INFO -Dlogging.level.com.bchbc.dbs.cache=INFO -Dexpression.workerId=3 -server -Xmx40g -Xms40g -XX:MaxGCPauseMillis=300 -XX:PermSize=128m -XX:MaxPermSize=256m -Xss256k -XX:+DisableExplicitGC -XX:+UseG1GC -XX:LargePageSizeInBytes=128m -verbose:gc -Xloggc:/data/logs/gc_lcp.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -jar /data/apps/lcp/lib/xunlei-lcp-1.0.0.jar
 
@@ -10,6 +10,31 @@ lcp.adfacade.s_ab=detailDownload_000：
 java.awt.headless=true：Headless模式虽然不是我们愿意见到的，但事实上我们却常常需要在该模式下工作，尤其是服务器端程序开发者。因为服务器（如提供Web服务的主机）往往可能缺少前述设备，但又需要使用他们提供的功能，生成相应的数据，以提供给客户端（如浏览器所在的配有相关的显示设备、键盘和鼠标的主机）。
 
 java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
+
+(2).G1 gc log
+2017-07-14T20:39:26.320+0800: 33455.950: [GC pause (young), 0.1019680 secs]
+   [Parallel Time: 94.0 ms, GC Workers: 23]
+      [GC Worker Start (ms): Min: 33455950.3, Avg: 33455950.5, Max: 33455950.6, Diff: 0.4]
+      [Ext Root Scanning (ms): Min: 3.4, Avg: 4.0, Max: 6.5, Diff: 3.1, Sum: 91.6]
+      [Update RS (ms): Min: 26.1, Avg: 28.4, Max: 29.0, Diff: 3.0, Sum: 653.4]
+         [Processed Buffers: Min: 48, Avg: 57.3, Max: 65, Diff: 17, Sum: 1319]
+      [Scan RS (ms): Min: 23.7, Avg: 24.1, Max: 24.6, Diff: 0.8, Sum: 554.6]
+      [Code Root Scanning (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.0]
+      [Object Copy (ms): Min: 36.5, Avg: 36.9, Max: 37.3, Diff: 0.8, Sum: 849.2]
+      [Termination (ms): Min: 0.0, Avg: 0.1, Max: 0.1, Diff: 0.1, Sum: 2.2]
+      [GC Worker Other (ms): Min: 0.0, Avg: 0.1, Max: 0.1, Diff: 0.1, Sum: 1.6]
+      [GC Worker Total (ms): Min: 93.4, Avg: 93.6, Max: 93.8, Diff: 0.4, Sum: 2152.6]
+      [GC Worker End (ms): Min: 33456044.0, Avg: 33456044.0, Max: 33456044.1, Diff: 0.1]
+   [Code Root Fixup: 0.3 ms]
+   [Code Root Migration: 0.0 ms]
+   [Clear CT: 0.8 ms]
+   [Other: 6.9 ms]
+      [Choose CSet: 0.0 ms]
+      [Ref Proc: 1.0 ms]
+      [Ref Enq: 0.0 ms]
+      [Free CSet: 1.1 ms]
+   [Eden: 1760.0M(1760.0M)->0.0B(23.8G) Survivors: 288.0M->208.0M Heap: 11.0G(40.0G)->9560.0M(40.0G)]
+ [Times: user=2.15 sys=0.01, real=0.10 secs] 
 
 
 
