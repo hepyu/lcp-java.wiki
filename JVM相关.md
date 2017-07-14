@@ -12,6 +12,7 @@ java.awt.headless=true：Headless模式虽然不是我们愿意见到的，但�
 java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
 
 (2).G1 gc log
+
 2017-07-14T20:39:26.320+0800: 33455.950: [GC pause (young), 0.1019680 secs]
    [Parallel Time: 94.0 ms, GC Workers: 23]
       [GC Worker Start (ms): Min: 33455950.3, Avg: 33455950.5, Max: 33455950.6, Diff: 0.4]
