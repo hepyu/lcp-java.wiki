@@ -1,4 +1,4 @@
-#(1).安装
+# (1).安装
 
  官网下载包：https://jenkins.io/download/
 
