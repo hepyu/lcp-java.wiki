@@ -24,14 +24,6 @@
 
  需要“vi /etc/init.d/jenkins”，把java路径加上，如下：
 
- 复制代码
-
- # Search usable Java. We do this because various reports indicated
-
- # that /usr/bin/java may not always point to Java >= 1.6
-
- # see http://www.nabble.com/guinea-pigs-wanted-----Hudson-RPM-for-RedHat-Linux-td25673707.html
-
  candidates="
 
  /data/apps/jdk1.8.0_121/bin/java
