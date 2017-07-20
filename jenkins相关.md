@@ -32,3 +32,47 @@
 
  ...
  "
+
+ 访问地址：
+
+ http://localhost:8080/
+
+(2).jenkins plugin
+
+ Folders Plugin 
+
+ OWASP Markup Formatter Plugin 
+
+ build timeout plugin 
+
+ Credentials Binding Plugin 
+
+ Timestamper Workspace Cleanup Plugin 
+
+ Ant Plugin 
+
+ Gradle Plugin 
+
+ Pipeline GitHub 
+
+ Branch Source Plugin 
+
+ Pipeline: GitHub Groovy Libraries 
+
+ Pipeline: Stage View Plugin 
+
+ Git plugin 
+
+ Subversion Plug-in 
+
+ SSH Slaves plugin 
+
+ Matrix Authorization Strategy Plugin 
+
+ PAM Authentication plugin 
+
+ LDAP Plugin 
+
+ Email Extension Plugin 
+
+ Mailer Plugin
