@@ -41,8 +41,12 @@
 
  cat /var/lib/jenkins/secrets/initialAdminPassword 
 
+#  (2).其他设置：
+  
+ 在系统管理的“Global Tool Configuration”中设置maven和jdk。
 
-# (2).jenkins plugin
+
+# (3).jenkins plugin
 
  Folders Plugin 
 
