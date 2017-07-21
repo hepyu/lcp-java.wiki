@@ -37,6 +37,10 @@
 
  http://localhost:8080/
 
+ admin用户初始密码位置：
+
+ cat /var/lib/jenkins/secrets/initialAdminPassword 
+
 
 # (2).jenkins plugin
 
