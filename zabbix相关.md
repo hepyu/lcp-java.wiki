@@ -125,6 +125,12 @@ curl|wget 'http://locahost:80/zabbix'
 
 # 3.zabbix-agent安装：
 
+与zabbix-server的安装类似。
+
+修改zabbix_agentd.conf文件中的配置：   Hostname=tw06221   指向server的机器
+
+
+
 # 4.zabbix报警设置：
 
 ## 4.1.邮件设置：
