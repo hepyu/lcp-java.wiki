@@ -1,7 +1,3 @@
-(1).安装
-
-我都是在root下操作：
-
 下载对应linux os的安装包：
 
 http://www.zabbix.com/download.php
@@ -126,3 +122,10 @@ test
 curl 'http://localhost:80/test.txt' 加静态文件测试
 
 curl|wget 'http://locahost:80/zabbix'
+
+# 3.zabbix-agent安装：
+
+# 4.zabbix报警设置：
+
+## 4.1.邮件设置：
+
