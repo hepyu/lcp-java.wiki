@@ -125,6 +125,8 @@ curl|wget 'http://locahost:80/zabbix'
 
 # 3.zabbix-agent安装：
 
+./configure --prefix=/usr/local/zabbix-2.4.7/ --enable-agent --with-net-snmp --with-libcurl --with-libxml2
+
 与zabbix-server的安装类似。
 
 修改zabbix_agentd.conf文件中的配置：   Hostname=tw06221   指向server的机器
