@@ -77,7 +77,7 @@ StartJavaPollers=5
 
 需要修改mysql目录的other权限可写，因为mysql的owner和zabbix的owner有可能不一样，需要开权限。
 
-# 2配置zabbix-web：
+# 2.配置zabbix-web：
 
 从下载包中copy frontends/php到/data/apps下，改名为zabbix，同时将zabbix改为: chmod -R 755 zabbix，chown nginx:nginx -R zabbix
 因为php默认使用apache:apace,且static file不走php,直接是nginx去读取，只有动态php文件才是Php-fpm解析后返回给nginx，所以要对权限和拥有者修改。
@@ -97,30 +97,6 @@ yum install php php-fpm
 /etc/init.d/php-fpm restart
 
 修改/etc/php-fpm.d/www.conf中的user,group为nginx
-
-server  {
-    listen       80;
-    server_name  123.162.190.218;
-
-    access_log   /data1/logs/nginx/zabbix-web.access.log;
-    error_log   /data1/logs/nginx/zabbix-web.error.log info;
-
-    index  index.html  index.php  index.html;
-    root  /data1/apps/zabbix;
-
-    location  /
-    {
-        try_files  $uri  $uri/  /index.php?$args;
-    }
-
-    location  ~  ^(.+.php)(.*)$  {
-        fastcgi_split_path_info  ^(.+.php)(.*)$;
-        include  fastcgi.conf;
-        fastcgi_pass   127.0.0.1:9000;
-        fastcgi_index  index.php;
-        fastcgi_param   PATH_INFO           $fastcgi_path_info;
-    }
-}
 
 进入http://123.162.190.218/setup.php进行配置：
 
@@ -145,6 +121,8 @@ Configure DB connection（第三步）压根就访问不了！
 /var/lib/php下的session权限改为root:nginx
 
 
-2.7.test
+test
+
 curl 'http://localhost:80/test.txt' 加静态文件测试
+
 curl|wget 'http://locahost:80/zabbix'
