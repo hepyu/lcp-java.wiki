@@ -2,13 +2,13 @@
 
 http://www.zabbix.com/download.php
 
-我们的生产环境使用的是2.4.6。
+我们的生产环境使用的是3.0.4。
 
 # 1.zabbix-server端安装：
 
 ## 1.1.安装server：
 
-./configure  --prefix=/usr/local/zabbix-2.4.7/  --enable-server  --enable-agent  --with-mysql  --with-net-snmp  --with-libcurl  --with-libxml2
+./configure  --prefix=/usr/local/zabbix-3.0.4/  --enable-server  --enable-agent  --with-mysql  --with-net-snmp  --with-libcurl  --with-libxml2
 
 prefix：装到对应目录，安装后可将源码删除。 --enable-server --enable-agent：都要有。
 
@@ -129,7 +129,7 @@ zabbix-server默认端口是10051.
 
 # 3.zabbix-agent安装：
 
-./configure --prefix=/usr/local/zabbix-2.4.7/ --enable-agent --with-net-snmp --with-libcurl --with-libxml2
+./configure --prefix=/usr/local/zabbix-3.0.4/ --enable-agent --with-net-snmp --with-libcurl --with-libxml2
 
 与zabbix-server的安装类似。
 
