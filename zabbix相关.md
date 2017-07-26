@@ -150,7 +150,7 @@ LogFile=/data/logs/zabbix/zabbix_agentd.log
 
 用于获取mysql性能指标数据，你需要修改相应的数据库信息
 
-# vim /usr/local/zabbix-2.4.4/scripts/chk_mysql.sh
+vim /usr/local/zabbix-2.4.4/scripts/chk_mysql.sh
 
 脚本如下：
 
