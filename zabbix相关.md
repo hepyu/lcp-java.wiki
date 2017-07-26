@@ -134,7 +134,7 @@ zabbix-server默认端口是10051.
 
 与zabbix-server的安装类似。
 
-修改zabbix_agentd.conf文件中的配置：   Hostname=当前机器名    ServerActive=zabbix的server端。
+修改zabbix_agentd.conf文件中的配置：   Hostname=当前机器名    ServerActive=zabbix的server端  Server=zabbix的server端
 
 zabbix-agent默认端口是10050.
 
