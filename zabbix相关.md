@@ -60,6 +60,7 @@ StartJavaPollers=5
 
 配置样例文件
 
+修改log位置，zabbix_server.conf:   LogFile=/data/logs/zabbix/zabbix_agentd.log
 
 ## 1.5.启动zabbix_server：
 
