@@ -154,4 +154,11 @@ zabbix_agentd
 ## server start
 zabbix_server
 
+# QA
+
+QA1.在zabix的主机监控状态列表里，机器显示zabbix不work，提示：
+
+Received empty response from Zabbix Agent at [x.x.x.x]. Assuming that agent dropped connection because of access permissions
+
+agent的版本一定要和服务器版本的是一致的
 
