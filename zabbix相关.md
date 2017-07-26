@@ -144,6 +144,32 @@ LogFile=/data/logs/zabbix/zabbix_agentd.log
 
 ## 4.1.邮件设置：
 
+# 5.mysql设置
+
+## 5.1.mysql新能指标图表
+
+用于获取mysql性能指标数据，你需要修改相应的数据库信息
+
+# vim /usr/local/zabbix-2.4.4/scripts/chk_mysql.sh
+
+脚本如下：
+
+https://github.com/hepyu/lcp-java/blob/master/doc/zabbix/chk_mysql.sh
+
+#获取mysql版本
+
+UserParameter=mysql.version,mysql -V
+
+#获取mysql性能指标,这个是上面定义好的脚本
+
+UserParameter=mysql.status[*],/usr/local/zabbix-2.4.4/scripts/chk_mysql.sh $1
+
+#获取mysql运行状态
+
+UserParameter=mysql.ping,mysqladmin -uzabbix -p123456 -P3306 -h127.0.0.1  ping | grep -c alive
+
+备注：请注意修改你的数据库信息，以及zabbix路径信息，重启zabbix
+
 # zabbix相关使用命令：
 
 ## stop zabbix
