@@ -2,6 +2,8 @@
 
 http://www.zabbix.com/download.php
 
+我们的生产环境使用的是2.4.6。
+
 # 1.zabbix-server端安装：
 
 ## 1.1.安装server：
@@ -123,15 +125,17 @@ curl 'http://localhost:80/test.txt' 加静态文件测试
 
 curl|wget 'http://locahost:80/zabbix'
 
+zabbix-server默认端口是10051.
+
 # 3.zabbix-agent安装：
 
 ./configure --prefix=/usr/local/zabbix-2.4.7/ --enable-agent --with-net-snmp --with-libcurl --with-libxml2
 
 与zabbix-server的安装类似。
 
-修改zabbix_agentd.conf文件中的配置：   Hostname=tw06221   指向server的机器
+修改zabbix_agentd.conf文件中的配置：   Hostname=当前机器名    ServerActive=zabbix的server端。
 
-
+zabbix-agent默认端口是10050.
 
 # 4.zabbix报警设置：
 
