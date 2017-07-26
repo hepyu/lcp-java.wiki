@@ -141,3 +141,9 @@ zabbix-agent默认端口是10050.
 
 ## 4.1.邮件设置：
 
+# zabbix相关使用命令：
+
+## stop zabbix
+
+ps -ef |grep zabbix|grep -v grep |awk '{print $2}' |xargs kill -9
+
