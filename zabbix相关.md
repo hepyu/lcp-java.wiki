@@ -191,3 +191,7 @@ Received empty response from Zabbix Agent at [x.x.x.x]. Assuming that agent drop
 
 agent的版本一定要和服务器版本的是一致的
 
+Q2.mysql图表中的sh脚本没执行。
+
+看sh脚本的权限是否有问题，路径是否有问题，可以在zabbix对应的Item处查看具体错误信息。
+
