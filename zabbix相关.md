@@ -138,6 +138,8 @@ zabbix-server默认端口是10051.
 
 zabbix-agent默认端口是10050.
 
+LogFile=/data/logs/zabbix/zabbix_agentd.log
+
 # 4.zabbix报警设置：
 
 ## 4.1.邮件设置：
