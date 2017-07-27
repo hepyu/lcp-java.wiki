@@ -170,7 +170,7 @@ UserParameter=mysql.ping,mysqladmin -uzabbix -p123456 -P3306 -h127.0.0.1  ping |
 
 备注：请注意修改你的数据库信息，以及zabbix路径信息，重启zabbix
 
-6.自动发现网卡并进行监控
+# 6.自动发现网卡并进行监控
 
 首先新建一个模板
 
