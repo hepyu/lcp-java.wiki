@@ -170,6 +170,60 @@ UserParameter=mysql.ping,mysqladmin -uzabbix -p123456 -P3306 -h127.0.0.1  ping |
 
 备注：请注意修改你的数据库信息，以及zabbix路径信息，重启zabbix
 
+6.自动发现网卡并进行监控
+
+首先新建一个模板
+
+1、探索规则名称为Network interface discovery
+
+键值为net.if.discovery
+
+2、filter处要把宏给添加上{#IFNAME}  matches  @Network interfaces for discovery
+
+3、新建项目原型
+
+创建网卡进来的流量的监控项
+
+Incoming network traffic on {#IFNAME}
+
+zabbix代理
+
+net.if.in[{#IFNAME}]
+
+数字的无正负的
+
+十进制
+
+bps
+
+自定倍数为8
+
+储存值改为差量每秒速率
+
+新建网卡出去的流量监控项
+
+Outgoing network traffic on {#IFNAME}
+
+net.if.out[{#IFNAME}]
+
+数字的无正负的
+
+十进制
+
+bps
+
+自定倍数为8
+
+储存值改为差量每秒速率
+
+新建图形原型
+
+名称Network traffic on {#IFNAME}
+
+项目里添加项目原型即可
+
+创建完模板之后就可以把主机添加到模板中去了，就可以实现网卡的自动发现并进行监控了
+
 # zabbix相关使用命令：
 
 ## stop zabbix
