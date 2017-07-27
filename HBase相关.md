@@ -26,9 +26,13 @@ Client直接通过HRegionServer读写数据（从HMaster中获取元数据，找
 
 实现HMaster主从节点的failover。
 
+## hbase client:
+
+HBase Client通过RPC方式和HMaster、HRegionServer通信；一个HRegionServer可以存放1000个HRegion；底层Table数据存储于HDFS中，而HRegion所处理的数据尽量和数据所在的DataNode在一起，实现数据的本地化；数据本地化并不是总能实现，比如在HRegion移动(如因Split)时，需要等下一次Compact才能继续回到本地化。
+
 # hbase使用：
 
-需要配置zk：
+## 需要配置zk：
 
 fileservice.hbase.zookeeper.quorum = ip1,ip2,ip3
 
