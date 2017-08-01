@@ -22,7 +22,7 @@ socket=/data1/mysql/mysql.sock
 
 user=root  （我使用的是root）
 
- # Disabling symbolic-links is recommended to prevent assorted security risks
+Disabling symbolic-links is recommended to prevent assorted security risks
 
 symbolic-links=0
 
@@ -309,3 +309,9 @@ user = username
 password = password
 
 #3.如果slave还在处理同步Log,此时用mysqld_mutli stop是杀不了slave的，必须等处理完后才能stop成功。
+
+# (2).mysql相关命令：
+
+## 导出数据：
+
+SELECT * FROM T INTO OUTFILE  '/data/mysqldb/mysql1/data.txt';
