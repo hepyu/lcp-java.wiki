@@ -19,3 +19,19 @@ pushd ambari-metrics
 mvn versions:set -DnewVersion=2.5.1.0.0
 
 popd
+
+RHEL (CentOS 5 or 6) & SUSE (SLES 11):
+
+mvn -B clean install package rpm:rpm -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6"
+ 
+Ubuntu/Debian:
+
+mvn -B clean install package jdeb:jdeb -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6"
+
+## 遇到问题：
+
+问题1、Too many files with unapproved license
+
+[ERROR] Failed to execute goal org.apache.rat:apache-rat-plugin:0.11:check (default) on project ambari: Too many files with unapproved license: 780 See RAT report in: /home/kylin/apache-ambari-2.4.2-src/target/rat.txt -> [Help 1]
+
+解决办法：加上-Drat.skip=true
