@@ -23,6 +23,8 @@ popd
 RHEL (CentOS 5 or 6) & SUSE (SLES 11):
 
 mvn -B clean install package rpm:rpm -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6"
+
+mvn -B clean install package rpm:rpm -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6" -X -Drat.skip=true -U
  
 Ubuntu/Debian:
 
