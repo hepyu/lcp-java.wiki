@@ -30,10 +30,67 @@ Ubuntu/Debian:
 
 mvn -B clean install package jdeb:jdeb -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6"
 
+## Step 2: Install Ambari Server\
+
+Install the rpm package from ambari-server/target/rpm/ambari-server/RPMS/noarch/
+
+[For CentOS 5 or 6]
+
+yum install ambari-server*.rpm    #This should also pull in postgres packages as well.
+
+或者 yum install ambari-server*
+
+[For SLES 11]
+
+zypper install ambari-server*.rpm    #This should also pull in postgres packages as well.
+
+[For Ubuntu/Debian]
+
+apt-get install ambari-server*.deb   #This should also pull in postgres packages as well.
+
+
 ## 遇到问题：
 
-问题1、Too many files with unapproved license
+### 问题1、Too many files with unapproved license
 
 [ERROR] Failed to execute goal org.apache.rat:apache-rat-plugin:0.11:check (default) on project ambari: Too many files with unapproved license: 780 See RAT report in: /home/kylin/apache-ambari-2.4.2-src/target/rat.txt -> [Help 1]
 
 解决办法：加上-Drat.skip=true
+
+### 问题2.yum install ambari-server* 没有资源
+
+For Redhat/CentOS/Oracle:
+
+  cd /etc/yum.repos.d/
+
+  wget <ambari-repo-url>
+
+For SUSE:
+
+  cd /etc/zypp/repos.d
+
+  wget <ambari-repo-url>
+
+For Ubuntu/Debian:
+
+  cd /etc/apt/sources.list.d
+
+  wget <ambari-repo-url>
+
+(Redhat / CentOS / Oracle) 6
+
+http://public-repo-1.hortonworks.com/ambari/centos6/2.x/updates/2.1.2/ambari.repo
+
+(Redhat / CentOS / oracle) 7
+
+http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.1.2/ambari.repo
+
+SUSE 11
+
+http://public-repo-1.hortonworks.com/ambari/suse11/2.x/updates/2.1.2/ambari.repo
+
+Ubuntu 12	http://public-repo-1.hortonworks.com/ambari/ubuntu12/2.x/updates/2.1.2/ambari.list 
+
+Ubuntu 14	http://public-repo-1.hortonworks.com/ambari/ubuntu14/2.x/updates/2.1.2/ambari.list
+
+Debian 7	http://public-repo-1.hortonworks.com/ambari/debian7/2.x/updates/2.1.2/ambari.list
