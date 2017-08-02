@@ -100,3 +100,7 @@ Ubuntu 12	http://public-repo-1.hortonworks.com/ambari/ubuntu12/2.x/updates/2.1.2
 Ubuntu 14	http://public-repo-1.hortonworks.com/ambari/ubuntu14/2.x/updates/2.1.2/ambari.list
 
 Debian 7	http://public-repo-1.hortonworks.com/ambari/debian7/2.x/updates/2.1.2/ambari.list
+
+### 问题3：Before starting Ambari Server, you must copy the MySQL JDBC driver JAR file to /usr/share/java and set property "server.jdbc.driver.path=[path/to/custom_jdbc_driver]" in ambari.properties.
+
+我用的是mysql数据库，所以需要按照提示去做。
