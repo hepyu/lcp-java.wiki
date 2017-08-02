@@ -1,6 +1,10 @@
 # (1).ambari安装
 
-参考官方：https://cwiki.apache.org/confluence/display/AMBARI/Installation+Guide+for+Ambari+2.5.1
+参考官方：
+
+https://cwiki.apache.org/confluence/display/AMBARI/Installation+Guide+for+Ambari+2.5.1
+
+https://docs.hortonworks.com/HDPDocuments/Ambari-2.5.1.0/bk_ambari-installation/content/ambari_repositories.html
 
 ## Step 1: Download and build Ambari 2.5.1 source
 
@@ -20,7 +24,7 @@ mvn versions:set -DnewVersion=2.5.1.0.0
 
 popd
 
-RHEL (CentOS 5 or 6) & SUSE (SLES 11):
+RHEL (CentOS 5 or 6) & SUSE (SLES 11):我们最新用的是centos7系统（测试环境），但是官方未提供CentOS7的安装命令，依然使用下边这个命令，应该没问题，因为我们观察一下不同套件，只是包的形式不同（rpm,jdeb），而且centos5,centos6的命令一样，并且是mvn加载包，可以很大程度上说明没有问题。
 
 mvn -B clean install package rpm:rpm -DnewVersion=2.5.1.0.0 -DskipTests -Dpython.ver="python >= 2.6"
 
