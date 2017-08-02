@@ -315,3 +315,11 @@ password = password
 ## 导出数据：
 
 SELECT * FROM T INTO OUTFILE  '/data/mysqldb/mysql1/data.txt';
+
+## 创建用户并赋权:
+
+CREATE USER bigdata@127.0.0.1 IDENTIFIED BY 'TpXjZYPV';
+
+GRANT SELECT ON mcp.location_coordinate TO 'bigdata'@'127.0.0.1';
+
+flush privileges;
