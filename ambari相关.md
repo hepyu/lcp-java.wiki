@@ -89,6 +89,8 @@ http://public-repo-1.hortonworks.com/ambari/centos6/2.x/updates/2.1.2/ambari.rep
 
 http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.1.2/ambari.repo
 
+http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.5.1.0/ambari.repo
+
 SUSE 11
 
 http://public-repo-1.hortonworks.com/ambari/suse11/2.x/updates/2.1.2/ambari.repo
