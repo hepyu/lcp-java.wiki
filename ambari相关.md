@@ -103,6 +103,8 @@ Debian 7	http://public-repo-1.hortonworks.com/ambari/debian7/2.x/updates/2.1.2/a
 
 ### 问题3：Before starting Ambari Server, you must copy the MySQL JDBC driver JAR file to /usr/share/java and set property "server.jdbc.driver.path=[path/to/custom_jdbc_driver]" in ambari.properties.
 
+/etc/ambari-server/conf/ambari.properties文件中增加此配置。
+
 我用的是mysql数据库，所以需要按照提示去做。
 
 Before starting Ambari Server, you must run the following DDL against the database to create the schema: /var/lib/ambari-server/resources/Ambari-DDL-MySQL-CREATE.sql
