@@ -107,6 +107,25 @@ Under Install Options page, enter the hosts to add to the cluster.  Do not suppl
 
 http://58.61.39.143/#/installer/step1
 
+# Step 6. 使用ambari安装集群
+
+## Get started: name cluster name
+
+## Select Version: default option
+
+## Install Options: 
+
+### Target Hosts:example
+
+t03128s7.com
+
+t03104s8.com
+
+t0321s9.com
+
+需要配置FQDN(全程域名):
+FQDN配置参见：
+
 ## 遇到问题：
 
 ### 问题1、Too many files with unapproved license
