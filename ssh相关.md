@@ -47,3 +47,33 @@ PS：很多人按照教程照做会失败，总结一下主要以下两个原因
 1) 缺少了第2步，导致master没有权限写slave的.ssh目录
 
 2) 集群中所有机器必须使用相同的用户名（此处为root），而且要注意目录一定要相同，比如都是/home/root/.ssh，或者/root/.ssh，否则不行。坑。
+
+# (3).ssh相关说明：
+
+1.目录: ~/.ssh/
+
+     一般存储  known_hosts, authorized_keys, id_rsa
+
+     -- authorized_keys
+
+        用来存储 client(peer) 的 的public key
+
+     -- id_rsa
+
+        应用 ssh-keygen -t rsa/dsa 生成的 自己的 private key
+
+        id_rsa.pub 是 公有key.
+
+2.目录: /etc/ssh
+
+     ssh_config, 作为客户端使用 配置文件
+
+     sshd_config 座位 server 使用.
+ 
+3.debug
+
+   sshd -d -p 118 (另外的任意port)
+
+4.Best practice
+
+  /etc/ssh 下面的所有文件属性, 要注意, 参考 正常的 属性. 
