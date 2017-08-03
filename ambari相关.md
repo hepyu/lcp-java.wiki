@@ -64,7 +64,7 @@ Follow the on-screen instructions to proceed.Once set up is done, start Ambari S
 
 ambari-server start
 
-http://127.0.0.1:8080可以访问web页面进行后续安装。
+http://127.0.0.1:8080可以访问web页面进行后续安装。默认用户名密码是:admin,admin
 
 
 ## 遇到问题：
