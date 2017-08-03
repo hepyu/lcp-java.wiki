@@ -207,3 +207,5 @@ Before starting Ambari Server, you must run the following DDL against the databa
 ### 问题4：Unable to run the custom hook script ['/usr/bin/python', '/var/lib/ambari-agent/cache/stacks/HDP/2.0.6/hooks/before-ANY/scripts/hook.py', 'ANY', '/var/lib/ambari-agent/data/command-300.json', '/var/lib/ambari-agent/cache/stacks/HDP/2.0.6/hooks/before-ANY', '/var/lib/ambari-agent/data/structured-out-300.json', 'INFO', '/var/lib/ambari-agent/tmp', 'PROTOCOL_TLSv1', '']
 
 到对应机器上挨个执行python脚本，看缺什么，缺什么装什么。
+
+打开日志会看到前边有一行：can't open /etc/passwd。解决。
