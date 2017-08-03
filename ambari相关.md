@@ -105,6 +105,7 @@ Log in with username admin and password admin and follow on-screen instructions.
 
 Under Install Options page, enter the hosts to add to the cluster.  Do not supply any SSH key, and check "Perform manual registration on hosts and do not use SSH" and hit "Next".
 
+http://58.61.39.143/#/installer/step1
 
 ## 遇到问题：
 
