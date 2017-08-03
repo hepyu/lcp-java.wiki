@@ -52,6 +52,18 @@ zypper install ambari-server*.rpm    #This should also pull in postgres packages
 
 apt-get install ambari-server*.deb   #This should also pull in postgres packages as well.
 
+## Step 3: Setup and Start Ambari Server
+
+Run the setup command to configure your Ambari Server, Database, JDK, LDAP, and other options:
+
+ambari-server setup
+
+需要指定数据库，我选的是mysql。默认postgresql有些问题。
+
+Follow the on-screen instructions to proceed.Once set up is done, start Ambari Server:
+
+ambari-server start
+
 
 ## 遇到问题：
 
