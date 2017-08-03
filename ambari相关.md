@@ -66,6 +66,45 @@ ambari-server start
 
 http://127.0.0.1:8080可以访问web页面进行后续安装。默认用户名密码是:admin,admin
 
+## Step 4: Install and Start Ambari Agent on All Hosts
+
+Note: This step needs to be run on all hosts that will be managed by Ambari.
+
+Copy the rpm package from ambari-agent/target/rpm/ambari-agent/RPMS/x86_64/ and run:
+
+[For CentOS 5 or 6]
+
+yum install ambari-agent*.rpm
+
+[For SLES 11]
+
+zypper install ambari-agent*.rpm
+
+[Ubuntu/Debian]
+
+apt-get install ambari-agent*.rpm
+
+Edit /etc/ambari-agent/ambari.ini
+
+...
+
+[server]
+
+hostname=localhost
+ 
+...
+
+Make sure hostname under the [server] section points to the actual Ambari Server host, rather than "localhost".
+ambari-agent start
+
+## Step 5: Deploy Cluster using Ambari Web UI
+
+Open up a web browser and go to http://<ambari-server-host>:8080.
+
+Log in with username admin and password admin and follow on-screen instructions. Secure your environment by ensuring your administrator details are changed from the default values as soon as possible.
+
+Under Install Options page, enter the hosts to add to the cluster.  Do not supply any SSH key, and check "Perform manual registration on hosts and do not use SSH" and hit "Next".
+
 
 ## 遇到问题：
 
