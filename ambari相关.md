@@ -136,6 +136,18 @@ FQDN配置参见：https://github.com/hepyu/lcp-java/wiki/%E5%9F%9F%E5%90%8D%E7%
 
 The following umasks should be changed Umask：不同节点的umask值不一样（umask:文件默认权限），应该都设置为022.修改方式：修改/etc/profile中的umask值为022，然后source /etc/profile生效。
 
+## Choose services:
+
+选择要按照的大数据：zk, hbase, hdfs，mapreduce等。
+
+## Assign masters:
+
+指定master节点。
+
+## Assign Slaves and Clients
+
+指定slaves节点和client接入节点。
+
 ## 遇到问题：
 
 ### 问题1、Too many files with unapproved license
