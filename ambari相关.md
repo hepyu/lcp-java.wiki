@@ -134,7 +134,7 @@ FQDN配置参见：https://github.com/hepyu/lcp-java/wiki/%E5%9F%9F%E5%90%8D%E7%
 
 各节点上不要有zookeeper进程，ambari会装。
 
-The following umasks should be changed Umask：不同节点的umask值不一样（umask:文件默认权限），应该都设置为0022.
+The following umasks should be changed Umask：不同节点的umask值不一样（umask:文件默认权限），应该都设置为022.
 
 ## 遇到问题：
 
