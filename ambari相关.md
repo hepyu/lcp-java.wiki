@@ -203,3 +203,7 @@ Debian 7	http://public-repo-1.hortonworks.com/ambari/debian7/2.x/updates/2.1.2/a
 我用的是mysql数据库，所以需要按照提示去做。
 
 Before starting Ambari Server, you must run the following DDL against the database to create the schema: /var/lib/ambari-server/resources/Ambari-DDL-MySQL-CREATE.sql
+
+### 问题4：Unable to run the custom hook script ['/usr/bin/python', '/var/lib/ambari-agent/cache/stacks/HDP/2.0.6/hooks/before-ANY/scripts/hook.py', 'ANY', '/var/lib/ambari-agent/data/command-300.json', '/var/lib/ambari-agent/cache/stacks/HDP/2.0.6/hooks/before-ANY', '/var/lib/ambari-agent/data/structured-out-300.json', 'INFO', '/var/lib/ambari-agent/tmp', 'PROTOCOL_TLSv1', '']
+
+到对应机器上挨个执行python脚本，看缺什么，缺什么装什么。
