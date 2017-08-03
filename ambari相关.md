@@ -124,7 +124,7 @@ t03104s8.com
 t0321s9.com
 
 需要配置FQDN(全程域名):
-FQDN配置参见：
+FQDN配置参见：https://github.com/hepyu/lcp-java/wiki/%E5%9F%9F%E5%90%8D%E7%9B%B8%E5%85%B3
 
 ## 遇到问题：
 
