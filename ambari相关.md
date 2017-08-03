@@ -132,6 +132,10 @@ FQDN配置参见：https://github.com/hepyu/lcp-java/wiki/%E5%9F%9F%E5%90%8D%E7%
 
 ### ssh private key: 参考：https://github.com/hepyu/lcp-java/wiki/ssh%E7%9B%B8%E5%85%B3
 
+各节点上不要有zookeeper进程，ambari会装。
+
+The following umasks should be changed Umask：不同节点的umask值不一样（umask:文件默认权限），应该都设置为0022.
+
 ## 遇到问题：
 
 ### 问题1、Too many files with unapproved license
