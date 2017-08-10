@@ -1,4 +1,4 @@
-# hbase结构：
+# (1).hbase结构：
 
 ## 其中HMaster节点用于：
 
@@ -43,3 +43,18 @@ fileservice.hbase.zookeeper.znode.parent = /hbase-unsecure
 # hbase在zk上的节点：
 
 [meta-region-server, backup-masters, region-in-transition, draining, table, table-lock, running, balancer, master, namespace, hbaseid, online-snapshot, replication, recovering-regions, splitWAL, rs, flush-table-proc]
+
+# (2).hbase安装
+
+参照：https://github.com/hepyu/lcp-java/wiki/ambari%E7%9B%B8%E5%85%B3
+
+要启动的服务:zookeeper, HDFS:namenode,snamenode,datanode, hbase:master,region servers
+
+# (3).hbase命令
+
+## 进入hbase命令行：
+
+hbase shell
+
+## hbase导入导出数据库表：
+
