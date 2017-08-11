@@ -297,3 +297,7 @@ wait - 等待安全模式结束。
 3）bin/hadoop fsck /
 
 注意使用hdfs用户，或者具有超级管理员的用户，否则操作会被拒绝。
+
+### 问题7：ERROR: org.apache.hadoop.hbase.PleaseHoldException: Master is initializing
+
+各节点的时钟不一致：在各节点依次执行：ntpd -u t03104s8.com
