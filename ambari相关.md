@@ -259,3 +259,41 @@ wait_timeout的值是6000秒。
 3.使用更高级的数据库连接的jar，老的都会有这种问题。
 
 4.不直接使用jdbc，改用Spring中的jdbcTemplate。
+
+### 问题6：Properties file doesn't contain namenode.sink.timeline.collector.hosts
+
+这个问题真特么坑，在ambari的web界面启动namenode，会发现有可能卡到这里，但是去网上查这个问题查不到，应该到启动operations里去看具体的启动日志：
+
+Retrying after 10 seconds. Reason: Execution of '/usr/hdp/current/hadoop-hdfs-namenode/bin/hdfs dfsadmin -fs hdfs://t03104s8.com:8020 -safemode get | grep 'Safe mode is OFF'' returned 1. 
+
+应该是safe mode 是off才行，on的话无法继续。
+
+具体解决：参考http://blog.163.com/cho_ku2000/blog/static/913118220136402757175/
+
+搭了一个hadoop集群环境，近期总是出现读写文件错误的情况，查看name node的日志显示 （Safe mode is ON）
+
+Safe mode is ON. The ratio of reported blocks 0.2000 has not reached the threshold 0.9990. Safe mode will be turned off automatically.
+
+再往上翻
+
+org.apache.hadoop.hdfs.server.namenode.SafeModeException: Cannot delete /home/hadoop/tmp/mapred/system. Name node is in safe mode.
+
+google 解决方案有三种
+
+1）执行命令：bin/hadoop dfsadmin -safemode leave
+
+dfsadmin -safemode value 参数value的说明如下：
+
+enter - 进入安全模式
+
+leave - 强制NameNode离开安全模式
+
+get -  返回安全模式是否开启的信息
+
+wait - 等待安全模式结束。
+
+2）重新格式化文件系统 =。=
+
+3）bin/hadoop fsck /
+
+注意使用hdfs用户，或者具有超级管理员的用户，否则操作会被拒绝。
