@@ -251,3 +251,17 @@ Kafka的运行架构如下图，各组件之间通过TCP协议通信：
 如果是多Partition，生产者在把消息放到Topic中时，可以决定放到哪一个Patition。这个可以使用简单的轮训方法，也可以使用一些Hash算法。
 
 一个Topic的多个Partition可以分布式部署在不同的Server上，一个Kafka集群。配置项为：num.partitions，默认是1。每一个Partition也可以在Broker上复制多分，用来做容错。
+
+(5).kafka常用命令：
+
+5.1.创建topic：
+
+./kafka-topics.sh  --create --zookeeper zk1:2181,zk2:2181,zk3:2181/xxx --topic nick-name-modify --partitions 6 --replication-factor 1
+
+xxx是kafka的server.properties中指定的路径。
+
+5.2.删除kafka：
+
+./kafka-topics.sh --delete --zookeeper zk1:2181,zk2:2181,zk3:2181 --topic syncFriend
+
+5.3.
