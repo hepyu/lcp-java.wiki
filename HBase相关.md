@@ -58,3 +58,69 @@ hbase shell
 
 ## hbase导入导出数据库表：
 
+## whoami:
+
+查看当前用户
+
+## 删除整行
+
+语法：deleteall <table>, <rowkey>,  <family:column> , <timestamp>，可以不指定列名，删除整行数据
+
+例如：删除表t1，rowk001的数据
+
+hbase(main)> deleteall 't1','rowkey001'
+
+deleteall 'file','05307a230e604d900a336458ddf12e2df9f1678a'
+
+## 列出所有表
+
+list
+
+## 扫描表
+
+语法：scan <table>, {COLUMNS => [ <family:column>,.... ], LIMIT => num}
+
+另外，还可以添加STARTROW、TIMERANGE和FITLER等高级功能
+
+例如：扫描表t1的前5条数据
+
+scan 'shortvideo',{LIMIT=>1}
+
+## 创建表
+
+语法：create <table>, {NAME => <family>, VERSIONS => <VERSIONS>}
+
+例如：创建表t1，有两个family name：f1，f2，且版本数均为2
+
+hbase(main)> create 't1',{NAME => 'f1', VERSIONS => 2},{NAME => 'f2', VERSIONS => 2}
+
+create 'friend',{NAME => 'bs', VERSIONS => 1}
+
+create 'usermessage10x',{NAME => 'bs', VERSIONS => 1}
+
+## 删除表
+
+分两步：首先disable，然后drop
+
+例如：删除表t1
+
+hbase(main)> disable 't1'
+
+hbase(main)> drop 't1'
+
+## 查看表的结构
+
+# 语法：describe <table>
+
+# 例如：查看表t1的结构
+
+hbase(main)> describe 't1'
+
+## 查询表t1，rowke002中的f1下的所有列值
+
+get 'userinfo','rowkey001'
+
+## clear table:
+
+truncate  't1'
+
