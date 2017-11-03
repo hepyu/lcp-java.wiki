@@ -110,9 +110,9 @@ hbase(main)> drop 't1'
 
 ## 查看表的结构
 
-# 语法：describe <table>
+语法：describe <table>
 
-# 例如：查看表t1的结构
+例如：查看表t1的结构
 
 hbase(main)> describe 't1'
 
