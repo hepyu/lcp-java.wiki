@@ -124,3 +124,6 @@ get 'userinfo','rowkey001'
 
 truncate  't1'
 
+## 获取表描述
+
+describe 'comment'
