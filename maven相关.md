@@ -11,3 +11,7 @@ export PATH=${PATH}:${MAVEN_HOME}/bin
 soruce /etc/profile
 
 mvn -v 验证
+
+(3).常用命令
+
+mvn clean package -PprofileId
