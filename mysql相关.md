@@ -386,3 +386,9 @@ quit;
 /etc/init.d/mysqld restart
 
 7. 正常则一切OK
+
+# (4).常用sql语句
+
+4.1.查询某个数据库的table数量.
+
+SELECT count(TABLE_NAME) FROM information_schema.TABLES WHERE TABLE_SCHEMA='databaseName';
