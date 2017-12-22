@@ -37,3 +37,25 @@ git push origin develop:develop
 5.合并到远程分支
 
 git push newbranch_name master //git 合并分支到远程。
+
+6.查看远程分支
+
+git branch -r
+
+7.checkout远程分支
+
+git checkout -b tzb_20140630_newspace remotes/origin/tzb_20140630_newspace 
+
+8.合并远程分支到本地当前分支
+
+git merge origin/develop
+
+9.合并本地master分支，到本地hepenyuan分支
+
+9.1.git branch hepengyuan
+
+9.2.git merge master
+
+10.创建本地分支
+
+git branch 分支名，例如：git branch branch_abc
