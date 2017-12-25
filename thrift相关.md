@@ -86,3 +86,9 @@ csrutil disable
 如果要恢复默认，那么
 
 csrutil enable
+
+# (2).thrift的使用:
+
+## 2.1.生成Java文件
+
+thrift -gen java person.thrift
