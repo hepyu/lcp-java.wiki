@@ -27,3 +27,6 @@ make install
 refresh shared library cache.
 
 ldconfig
+
+查看版本:protoc --version,显示:libprotoc 3.0.0
+
