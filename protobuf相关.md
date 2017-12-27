@@ -28,5 +28,8 @@ refresh shared library cache.
 
 ldconfig
 
+# (2).protobuf命令行
+
 查看版本:protoc --version,显示:libprotoc 3.0.0
 
+protoc -I=proto的输入目录 --java_out=java类输出目录 proto的输入目录包括包括proto文件
