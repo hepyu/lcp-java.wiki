@@ -60,18 +60,34 @@ git merge origin/develop
 
 git branch 分支名，例如：git branch branch_abc
 
-11.亚创push提交
+11.有review下的push提交
 
 git push origin HEAD:refs/for/dev
 
-12.
+12.reset后的操作提交
 
-git diff
+  git diff
+
   843  git log
+
   844  git reset ef93c2d239f98195e6835b427f6fb14ae0e754cd
+
   845  git diff
+
   846  git stash
+
   847  git pull
+
   848  git stash pop
-  849  git commit -a -m "1.修改facebook第三方登录验证的方式，由代理改为直连.cause:因为服务器在新加坡，所以不需要代理，直接访问即可。"
+
+  849  git commit -a -m "message"
+
   850  git push origin HEAD:refs/for/dev
+
+13.打tag，进入工程的上一级目录执行
+
+tag -p up_user -n express_bug
+
+14.列出当前工程所有tag
+
+git tag
