@@ -19,6 +19,8 @@ git add . ; git commit -a -m "xxx"; （提交到本地）->
 
 git pull origin dev（重新更新最新的远程dev code到本地）->
 
+git status; git checkout xxx; （pull后如果有冲突要解决，如果有不是自己改动过的code需要用checkout踢出）->
+
 push local dev to gerrit（将本地dev code提交到gerrit让第三人review）-> 
 
 complete review code（第三人在gerrit上review通过后标识cr,v）-> 
