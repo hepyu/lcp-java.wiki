@@ -7,7 +7,7 @@ git config --global user.name name
 
 (1).流程：
 
-git pull -> git branch -> begin to devlope -> push to gerrit -> complete review code -> auto push to dev -> git tag -> give tag-name to qa to test ->
+git pull dev -> git branch dev_fun_name -> begin to devlope -> merge dev_fun_name to local dev -> push local dev to gerrit -> complete review code -> auto push to dev -> git tag -> give tag-name to qa to test
 
 
 (2).git 命令:
