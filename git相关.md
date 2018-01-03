@@ -5,6 +5,13 @@ git config --global user.email email
 git config --global user.name name
 
 
+(1).流程：
+
+git pull -> git branch -> begin to devlope -> push to gerrit -> complete review code -> auto push to dev -> git tag -> give tag-name to qa to test ->
+
+
+(2).git 命令:
+
 1.clone代码到本地：
 
 $git clone git@github.com:WadeLeng/hello-world.git
