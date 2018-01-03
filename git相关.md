@@ -7,7 +7,29 @@ git config --global user.name name
 
 (1).流程：
 
-git pull dev -> git branch dev_fun_name -> begin to devlope -> merge dev_fun_name to local dev -> push local dev to gerrit -> complete review code -> auto push to dev -> git tag -> give tag-name to qa to test
+git pull origin dev（更新本地代码）-> 
+
+git branch dev_fun_name（本地建立本地分支用于开发新代码） -> 
+
+begin to devlope（开始开发）-> 
+
+merge dev_fun_name to local dev（开发完成后将本地分支merge到本地dev） -> 
+
+git add . ; git commit -a -m "xxx"; （提交到本地）->
+
+git pull origin dev（重新更新最新的远程dev code到本地）->
+
+push local dev to gerrit（将本地dev code提交到gerrit让第三人review）-> 
+
+complete review code（第三人在gerrit上review通过后标识cr,v）-> 
+
+auto push to dev（只有当code在gerrit上review通过后，code才会被gerrit自动push到origin dev） ->
+
+git tag（对远程origin dev code打包） -> 
+
+give tag-name to qa to test（将远程的tag包名提供给qa，部署到stage环境测试）->
+
+stage测试通过后上线。
 
 
 (2).git 命令:
