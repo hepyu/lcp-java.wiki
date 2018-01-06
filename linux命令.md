@@ -5,3 +5,9 @@
 lsb_release -a
 
 redhat基础上的具体版本，如centos等。
+
+## 2.nc
+
+dist: nc -l 30976 > xxx
+
+source: nc host port < xxx
