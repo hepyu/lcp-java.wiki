@@ -15,3 +15,7 @@ mvn -v 验证
 (3).常用命令
 
 mvn clean package -PprofileId
+
+mvn -Dmaven.test.skip=true package source:jar javadoc:jar deploy -DaltDeploymentRepository=nexus-deploy::default::http://nexus.xx.xx:8081/nexus/content/repositories/snapshots
+
+mvn -Dmaven.test.skip=true package source:jar deploy -DaltDeploymentRepository=nexus-deploy::default::http://nexus.xx.xx:8081/nexus/content/repositories/snapshots
