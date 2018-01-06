@@ -10,4 +10,4 @@ redhat基础上的具体版本，如centos等。
 
 dist: nc -l 30976 > xxx
 
-source: nc host port < xxx
+source: nc host 30976 < xxx
