@@ -1,5 +1,7 @@
 
-(1).G1收集器
+# (1).G1收集器
+
+## 1.1.G1收集器线上应用举例
 
 java -Dspring.profiles.active=tw06 -Dlcp.adfacade.s_ab=detailDownload_000 -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -Dlogging.level.com.xunlei.xlmc=INFO -Dlogging.level.com.bchbc.dbs.cache=INFO -Dexpression.workerId=3 -server -Xmx40g -Xms40g -XX:MaxGCPauseMillis=300 -XX:PermSize=128m -XX:MaxPermSize=256m -Xss256k -XX:+DisableExplicitGC -XX:+UseG1GC -XX:LargePageSizeInBytes=128m -verbose:gc -Xloggc:/data/logs/gc_lcp.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -jar /data/apps/lcp/lib/xunlei-lcp-1.0.0.jar
 
@@ -11,7 +13,7 @@ java.awt.headless=true：Headless模式虽然不是我们愿意见到的，但�
 
 java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
 
-(2).G1 gc log
+## 1.2.G1 gc online log for example
 
 2017-07-14T20:39:26.320+0800: 33455.950: [GC pause (young), 0.1019680 secs]
    [Parallel Time: 94.0 ms, GC Workers: 23]
