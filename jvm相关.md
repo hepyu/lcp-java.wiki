@@ -7,11 +7,21 @@ java -Dspring.profiles.active=tw06 -Dlcp.adfacade.s_ab=detailDownload_000 -Djava
 
 lcp.adfacade.s_ab=detailDownload_000：应用级别参数，程序使用。
 
-
-
 spring.profiles.active=tw06：指定properties使用的版本。一般不同环境其值不同。
 
-lcp.adfacade.s_ab=detailDownload_000：
+lcp.adfacade.s_ab=detailDownload_000：应用级别参数定义。
+
+-Dlogging.level.com.lcp=INFO -Dlogging.level.com.lcp.dbs.cache=INFO：应用级别的不同组件的log日志路径不同。
+
+-Dexpression.workerId=3：不同节点的uniq-num的高位区分值。
+
+-Xms：sum(young+old)的初始大小。
+
+-Xmx：sum(young+old)的最大大小。
+
+-XX:MaxGCPauseMillis=300：设置最大GC停顿时间(GC pause time)指标(target). 这是一个软性指标(soft goal), JVM 会尽力去达成这个目标. 所以有时候这个目标并不能达成. 默认值为 200 毫秒.
+
+
 
 java.awt.headless=true：Headless模式虽然不是我们愿意见到的，但事实上我们却常常需要在该模式下工作，尤其是服务器端程序开发者。因为服务器（如提供Web服务的主机）往往可能缺少前述设备，但又需要使用他们提供的功能，生成相应的数据，以提供给客户端（如浏览器所在的配有相关的显示设备、键盘和鼠标的主机）。如果没有配置这个参数，启动可能会报错，因为服务器一般都是linux，没有显示屏，鼠标和键盘，所以需要设置为true，模拟有的行为。
 
