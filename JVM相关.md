@@ -39,7 +39,9 @@ java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
    [Eden: 1760.0M(1760.0M)->0.0B(23.8G) Survivors: 288.0M->208.0M Heap: 11.0G(40.0G)->9560.0M(40.0G)]
  [Times: user=2.15 sys=0.01, real=0.10 secs] 
 
+(2).CMS收集器线上应用举例
 
+java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xms2g -Xmn256m -XX:PermSize=128m -Xss256k -XX:+DisableExplicitGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:+UseCMSCompactAtFullCollection -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70 -classpath xxx
 
 
 
