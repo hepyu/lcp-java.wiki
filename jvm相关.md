@@ -65,12 +65,12 @@ java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
    [Eden: 1760.0M(1760.0M)->0.0B(23.8G) Survivors: 288.0M->208.0M Heap: 11.0G(40.0G)->9560.0M(40.0G)]
  [Times: user=2.15 sys=0.01, real=0.10 secs] 
 
-(2).CMS收集器线上应用举例
+# (2).CMS收集器线上应用举例（这个例子是有写问题的，有几个配置不合适）
 
 java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xms2g -Xmn256m -XX:PermSize=128m -Xss256k -XX:+DisableExplicitGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:+UseCMSCompactAtFullCollection -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70 -classpath xxx
 
 
--Xmn256m：-Xmn用来设置堆内新生代的大小。通过这个值我们也可以得到老生代的大小：-Xmx减去-Xmn。
+-Xmn256m：-Xmn用来设置堆内新生代的大小。通过这个值我们也可以得到老生代的大小：-Xmx减去-Xmn。这个设小了。至少应该设置为官方3/8堆区大小。
 
 
 -XX:+UseConcMarkSweepGC：CMS收集器也被称为短暂停顿并发收集器。它是对年老代进行垃圾收集的。CMS收集器通过多线程并发进行垃圾回收，尽量减少垃圾收集造成的停顿。CMS收集器对年轻代进行垃圾回收使用的算法和Parallel收集器一样。这个垃圾收集器适用于不能忍受长时间停顿要求快速响应的应用。可使用 -XX:ParallelCMSThreads=n JVM选项来限制CMS收集器的线程数量。CMS默认启动的回收线程数目是  (ParallelGCThreads + 3)/4)，其中ParallelGCThreads是年轻代的并行收集线程数。
@@ -79,7 +79,21 @@ java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xm
 -XX:+CMSParallelRemarkEnabled：为了减少第二次暂停的时间，开启并行remark: -XX:+CMSParallelRemarkEnabled，如果remark还是过长的话，可以开启-XX:+CMSScavengeBeforeRemark选项，强制remark之前开始一次minor gc，减少remark的暂停时间，但是在remark之后也将立即开始又一次minor gc。之所以强制remark之前开始一次minor gc可以减少remark时间，是因为young区的对象很多都是死对象，minor清除之后可以大大减少remark时间，这也是为什么YGC时的stw不会有什么影响的原因。
 
 
--XX:+UseCMSCompactAtFullCollection：
+-XX:+UseCMSCompactAtFullCollection：CMS是不会整理堆碎片的，因此为了防止堆碎片引起full gc，通过这个配置会开启CMS阶段进行合并碎片选项。
+
+-XX:+UseFastAccessorMethods：设置关闭快速调用成员方法，这里表述可能不是太准确。首先说明一下什么方法叫做AccessorMethods，①必须是成员方法，静态方法不行，②返回值类型必须是引用类型或者int，其它都不算，③方法体的代码必须满足aload_0; getfield #index; areturn或ireturn这样的模式，方法名是什么都没关系，是不是get、is、has开头都不重要。 因为此类方法方法体很简单，而且没有方法计数器，开启此设置后可以跳过对该类方法的编译，详细参见http://mail.openjdk.java.net/pipermail/hotspot-compiler-dev/2011-March/005057.html该设置默认在jdk6中是开启的，但由于jdk7的server模式默认开启了多层编译，此时在这种多台方法调用时甚至会导致性能下降，所以设置关闭（jdk7是否默认关闭不太清楚），但仍需要根据自己项目测试。这个参数没有必要开启。
+
+-XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70：前者：使用手动定义初始化定义开始CMS收集；后者：使用cms作为垃圾回收,使用70％后开始CMS收集。为了保证不出现promotion failed(见下面介绍)错误,该值的设置需要满足一些条件，见后边。
+
+# (3).gc的一些问题：
+
+## 3.1.OutOfMemoryError出现场景：
+
+### 3.1.1.java.lang.OutOfMemoryError: Direct buffer memory
+
+
+
+
 
 
 
