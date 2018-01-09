@@ -37,6 +37,8 @@ java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
 
 -XX:+PrintGCDetails：打印gc详细日志。
 
+-XX:+PrintGCDateStamps：输出GC的时间戳。
+
 ## 1.2.G1 gc online log for example
 
 2017-07-14T20:39:26.320+0800: 33455.950: [GC pause (young), 0.1019680 secs]
@@ -66,6 +68,14 @@ java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
 (2).CMS收集器线上应用举例
 
 java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xms2g -Xmn256m -XX:PermSize=128m -Xss256k -XX:+DisableExplicitGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:+UseCMSCompactAtFullCollection -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70 -classpath xxx
+
+-Xmn256m：-Xmn用来设置堆内新生代的大小。通过这个值我们也可以得到老生代的大小：-Xmx减去-Xmn。
+
+-XX:+UseConcMarkSweepGC：CMS收集器也被称为短暂停顿并发收集器。它是对年老代进行垃圾收集的。CMS收集器通过多线程并发进行垃圾回收，尽量减少垃圾收集造成的停顿。CMS收集器对年轻代进行垃圾回收使用的算法和Parallel收集器一样。这个垃圾收集器适用于不能忍受长时间停顿要求快速响应的应用。可使用 -XX:ParallelCMSThreads=n JVM选项来限制CMS收集器的线程数量。CMS默认启动的回收线程数目是  (ParallelGCThreads + 3)/4)，其中ParallelGCThreads是年轻代的并行收集线程数。
+
+-XX:+CMSParallelRemarkEnabled：为了减少第二次暂停的时间，开启并行remark: -XX:+CMSParallelRemarkEnabled，如果remark还是过长的话，可以开启-XX:+CMSScavengeBeforeRemark选项，强制remark之前开始一次minor gc，减少remark的暂停时间，但是在remark之后也将立即开始又一次minor gc。之所以强制remark之前开始一次minor gc可以减少remark时间，是因为young区的对象很多都是死对象，minor清除之后可以大大减少remark时间，这也是为什么YGC时的stw不会有什么影响的原因。
+
+-XX:+UseCMSCompactAtFullCollection：
 
 
 
