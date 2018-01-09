@@ -21,11 +21,21 @@ lcp.adfacade.s_ab=detailDownload_000：应用级别参数定义。
 
 -XX:MaxGCPauseMillis=300：设置最大GC停顿时间(GC pause time)指标(target). 这是一个软性指标(soft goal), JVM 会尽力去达成这个目标. 所以有时候这个目标并不能达成. 默认值为 200 毫秒.
 
+-XX:DisableExplicitGC：这个参数作用是禁止代码中显示调用GC。代码如何显示调用GC呢，通过System.gc()函数调用。如果加上了这个JVM启动参数，那么代码中调用System.gc()没有任何效果，相当于是没有这行代码一样。
 
+-XX:+UseG1GC：开启G1收集器的方式。
+
+-XX:LargePageSizeInBytes：设置堆内存的内存页大小。调大后TLB(页表寄存器)可以将内存分页的页地址都存到这个寄存器中，速度大大提升。
+
+-XX:PermSize=128m -XX:MaxPermSize=256m：前者是永久代初始内存，后者是永久代最大内存。注意LargePageSizeInBytes的配置最好要和这两个参数契合。
 
 java.awt.headless=true：Headless模式虽然不是我们愿意见到的，但事实上我们却常常需要在该模式下工作，尤其是服务器端程序开发者。因为服务器（如提供Web服务的主机）往往可能缺少前述设备，但又需要使用他们提供的功能，生成相应的数据，以提供给客户端（如浏览器所在的配有相关的显示设备、键盘和鼠标的主机）。如果没有配置这个参数，启动可能会报错，因为服务器一般都是linux，没有显示屏，鼠标和键盘，所以需要设置为true，模拟有的行为。
 
+-Xss256k：设置每个线程的堆栈大小。JDK5.0以后每个线程堆栈大小为1M，以前每个线程堆栈大小为256K。更具应用的线程所需内存大小进行调整。在相同物理内 存下，减小这个值能生成更多的线程。但是操作系统对一个进程内的线程数还是有限制的，不能无限生成，经验值在3000~5000左右。
+
 java.net.preferIPv4Stack=true：用于限制优先使用IP4地址。
+
+-XX:+PrintGCDetails：打印gc详细日志。
 
 ## 1.2.G1 gc online log for example
 
