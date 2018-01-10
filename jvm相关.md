@@ -89,6 +89,8 @@ java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xm
 
 ## 3.1.OutOfMemoryError出现场景：
 
+顺着jvm内存结构梳理的记，jvm内存分几块？堆内内存，永久代，直接内存，这几处都有可能出现。会完全用尽再报么？肯定不可能，完全用尽就报不出来了，连存异常栈的信息都没有地方存了，更不可能打印出来了。当内存达到阈值或者gc后可用内存小于阈值后会报outofmemoryerror（至于阈值多少没有查到）。
+
 ### 3.1.1.java.lang.OutOfMemoryError: Direct buffer memory
 
 发生原因：用来nio，但是direct buffer不够。
