@@ -91,7 +91,11 @@ java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xm
 
 ### 3.1.1.java.lang.OutOfMemoryError: Direct buffer memory
 
+发生原因：用来nio，但是direct buffer不够。
 
+解决办法：1）检查是否直接或间接使用了nio，例如手动调用生成buffer的方法或者使用了nio容器如netty，jetty，tomcat等等；nio是在底层是调用了native方法进行allocate分配内存，而这部分堆外内存的回收在java层面是用system.gc触发回收的。见3）；2）-XX:MaxDirectMemorySize加大，该参数默认是64M，可以根据需求调大试试；3）检查JVM参数里面有无：-XX:+DisableExplicitGC，如果有就去掉（因为这个参数会将system.gc调用忽略）。
+
+代码跟踪：生成ByteBuffer的时候调用了allication方法，按下面一步接一步的调用，可以看到System.gc()。
 
 
 
