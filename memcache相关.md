@@ -1,6 +1,6 @@
 # 一.linux 下安装memcached并启用SASL功能
 
-(1).默认情况下，linux会自动安装Cyrus-SASL认证包。可使用下面的命令检查系统是否已经安装了Cyrus-SASL认证包或查看已经安装了何种版本。
+## (1).默认情况下，linux会自动安装Cyrus-SASL认证包。可使用下面的命令检查系统是否已经安装了Cyrus-SASL认证包或查看已经安装了何种版本。
 
 rpm -qa | grep sasl
 
@@ -39,7 +39,22 @@ setsebool -P allow_saslauthd_read_shadow 1
 
 再次testsaslauthd –u testmemuser –p pwd提示：0: OK "Success."。
 
+要能够使用SASL服务应要确保有cyrus-sasl-devel和cyrus-sasl-lib两个包，如果缺少这两个包，在安装带—enable-sasl参数的Memcached时会有错误提示：
+configure: error: Failed to locate the library containing sasl_server_init
 
+## (2).安装memcache：
+
+### 2.1.在 http://memcached.org/ 下载memcached
+
+tar -zxvf memcached-1.4.6.tar.gz  
+
+cd memcached-1.4.6  
+
+./configure --enable-sasl --prefix=/opt/system/portaluser/memcached --with-libevent=/opt/system/portaluser/memcached/libevent  
+
+make  
+
+make install  
 
 
 
