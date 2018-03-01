@@ -1,3 +1,9 @@
+参考文章：
+
+1.http://lguan.iteye.com/blog/1279537
+2.http://blog.csdn.net/qwssd/article/details/77198839?utm_source=5ibc.net&utm_medium=referral
+
+
 # 一.linux 下安装memcached并启用SASL功能
 
 ## (1).默认情况下，linux会自动安装Cyrus-SASL认证包。可使用下面的命令检查系统是否已经安装了Cyrus-SASL认证包或查看已经安装了何种版本。
