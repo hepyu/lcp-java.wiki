@@ -28,14 +28,18 @@ authentication mechanisms: getpwent kerberos5 pam rimap shadow ldap
 
 /etc/init.d/saslauthd status 或者 ps aux | grep saslauthd  查看是否启动。
 
-为memcache-sasl添加专有用户：/usr/sbin/saslpasswd2 -a memcached -c portaluser   要求输入密码，简单起见：123456
+为memcache-sasl添加专有用户：saslpasswd2 -a memcached -c testmemuser   要求输入密码，简单起见：123456。添加的用户必须是系统中的用户，上面命令的意思就是，给memcached服务添加可访问的用户，没有添加的系统用户仍然是不可以访问该服务的。
 
-用户是否work:/usr/sbin/testsaslauthd –u portaluser –p 123456
+用户是否work: testsaslauthd –u testmemuser –p pwd（特别注意，这个pwd不是上边的那个123456密码，而是testmemuser这个用户登录Linux的密码!这里坑死我了!）
 
 若提示失败：0: NO "authentication failed"，需要开启allow_saslauthd_read_shadow：
 setsebool -P allow_saslauthd_read_shadow 1
 
 **有可能提示：setsebool:  SELinux is disabled. 说明selinux被关闭了，需要打开：vi /etc/selinux/config更改为：SELINUX=1，必须重启linux，不重启是没办法立刻开启selinux的。
+
+再次testsaslauthd –u testmemuser –p pwd提示：0: OK "Success."。
+
+
 
 
 
