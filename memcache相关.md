@@ -32,9 +32,7 @@ authentication mechanisms: getpwent kerberos5 pam rimap shadow ldap
 
 用户是否work:/usr/sbin/testsaslauthd –u portaluser –p 123456
 
-提示失败：0: NO "authentication failed"
-
-开启allow_saslauthd_read_shadow：
+若提示失败：0: NO "authentication failed"，需要开启allow_saslauthd_read_shadow：
 setsebool -P allow_saslauthd_read_shadow 1
 
 **有可能提示：setsebool:  SELinux is disabled. 说明selinux被关闭了，需要打开：vi /etc/selinux/config更改为：SELINUX=1，必须重启linux，不重启是没办法立刻开启selinux的。
