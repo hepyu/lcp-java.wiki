@@ -6,7 +6,7 @@
 
 3.https://bbs.aliyun.com/read/566283.html?spm=5176.10695662.1996646101.searchclickresult.57c144d5haSSBe
 
-阿里云也是使用SASL作为memcache认证(memcache本身不支持支认证)。
+**阿里云也是使用SASL作为memcache认证(memcache本身不支持支认证)。**
 
 # 一.linux 下安装memcached并启用SASL功能
 
@@ -72,12 +72,75 @@ cyrus-sasl-sql-2.1.19-5.EL4.1AX
 
 ### qa3:auxpropfunc error invalid parameter supplied
 
-则应该是cyrus-sasl-ldap的问题，若并没有使用ldap，而安装了该包的话，postfix就会报类似的信息。卸载它吧。
+则应该是cyrus-sasl-ldap的问题，若并没有使用ldap，而安装了该包的话，就会报类似的信息。卸载它吧。
 
 http://www.blog.chinaunix.net/uid-447479-id-3812253.html
 
+## (2).如何验证memcached-sasl生效：
 
-## (2).安装memcache：
+用python，java太重，php太坑。
+
+使用python的bmemcached插件，安装：pip install python-binary-memcached。如果提示pip版本低，用pip install --upgrade pip先升级。
+
+然后如下步骤验证：
+
+[root@ops-dt03 python-memcached-1.58]# python
+
+Python 2.7.5 (default, Aug  4 2017, 00:39:18)
+ 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-16)] on linux2
+
+Type "help", "copyright", "credits" or "license" for more information.
+
+>>> import bmemcached
+
+>>> mc = bmemcached.Client('127.0.0.1:11211', 'zl', '111111')
+
+>>> print mc.set('k1', 'v1')
+
+True
+
+>>> print mc.get('k1')
+
+v1
+
+>>> 
+
+>>> 
+
+>>> 
+
+>>> mc2 = bmemcached.Client('127.0.0.1:11211', 'zl', '111')
+
+>>> print mc2.get('k1')
+
+Traceback (most recent call last):
+
+  File "<stdin>", line 1, in <module>
+
+  File "/usr/lib/python2.7/site-packages/bmemcached/client.py", line 110, in get
+
+    value, cas = server.get(key)
+
+  File "/usr/lib/python2.7/site-packages/bmemcached/protocol.py", line 406, in get
+
+    self._send(data)
+
+  File "/usr/lib/python2.7/site-packages/bmemcached/protocol.py", line 219, in _send
+
+    self._open_connection()
+
+  File "/usr/lib/python2.7/site-packages/bmemcached/protocol.py", line 131, in _open_connection
+
+    self._send_authentication()
+
+  File "/usr/lib/python2.7/site-packages/bmemcached/protocol.py", line 294, in _send_authentication
+
+    raise MemcachedException('Code: %d Message: %s' % (status, extra_content))
+
+bmemcached.exceptions.MemcachedException: Code: 32 Message: Auth failure.
+
+## (3).安装memcache：这个不细写了，套路。
 
 ### 2.1.在 http://memcached.org/ 下载memcached
 
