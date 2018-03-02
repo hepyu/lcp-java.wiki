@@ -1,8 +1,12 @@
 参考文章：
 
 1.http://lguan.iteye.com/blog/1279537
+
 2.http://blog.csdn.net/qwssd/article/details/77198839?utm_source=5ibc.net&utm_medium=referral
 
+3.https://bbs.aliyun.com/read/566283.html?spm=5176.10695662.1996646101.searchclickresult.57c144d5haSSBe
+
+阿里云也是使用SASL作为memcache认证(memcache本身不支持支认证)。
 
 # 一.linux 下安装memcached并启用SASL功能
 
@@ -47,6 +51,10 @@ setsebool -P allow_saslauthd_read_shadow 1
 
 要能够使用SASL服务应要确保有cyrus-sasl-devel和cyrus-sasl-lib两个包，如果缺少这两个包，在安装带—enable-sasl参数的Memcached时会有错误提示：
 configure: error: Failed to locate the library containing sasl_server_init
+
+最终生成的DB文件在/etc/下:-rw-r—– 1 root root 12288 Mar  6 11:52 /etc/sasldb2
+
+可以查看当前的SASL用户:sasldblistusers2
 
 ## (2).安装memcache：
 
