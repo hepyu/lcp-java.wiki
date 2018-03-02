@@ -160,6 +160,8 @@ authenticated() in cmd 0x01 is false
 
 ### 5.3.用python去验证memcache-sasl.
 
+### 5.4.鉴于sasl升级可能带来的问题，建议用supervisor做保活监控。
+
 
 # 二.相关命令：
 
