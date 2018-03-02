@@ -134,15 +134,7 @@ Traceback (most recent call last):
 
 bmemcached.exceptions.MemcachedException: Code: 32 Message: Auth failure.
 
-## (3).安装memcache：这个不细写了，套路。
-
-### 2.1.在 http://memcached.org/ 下载memcached
-
-tar -zxvf memcached-1.4.6.tar.gz  
-
-cd memcached-1.4.6  
-
-./configure --enable-sasl --prefix=/opt/system/portaluser/memcached --with-libevent=/opt/system/portaluser/memcached/libevent  
+## (3).安装memcache：这个不写了，套路。
 
 make  
 
