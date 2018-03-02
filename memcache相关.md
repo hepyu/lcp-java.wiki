@@ -72,7 +72,7 @@ http://www.blog.chinaunix.net/uid-447479-id-3812253.html
 
 ## (2).如何验证memcached-sasl生效：
 
-用python，java太重，php太坑。调试类，辅助类，建议最好用python，省事&快。
+用python，java太重，php太坑。调试类，辅助类，建议最好用python，省事&快。参考：https://redislabs.com/lp/python-memcached/
 
 使用python的bmemcached插件，安装：pip install python-binary-memcached。如果提示pip版本低，用pip install --upgrade pip先升级。
 
