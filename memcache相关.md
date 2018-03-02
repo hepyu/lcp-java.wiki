@@ -166,11 +166,11 @@ authenticated() in cmd 0x01 is false
 
 ## (5).非常重要的辅助手段：
 
-## 5.1.系统日志：/var/log/messages，这个可以看到sasl,memcached系统级别的日志。
+### 5.1.系统日志：/var/log/messages，这个可以看到sasl,memcached系统级别的日志。
 
-## 5.2.memcached 启动时加-vvv参数，看memcached的详细运行时日志。
+### 5.2.memcached 启动时加-vvv参数，看memcached的详细运行时日志。
 
-## 5.3.用python去验证memcache-sasl.
+### 5.3.用python去验证memcache-sasl.
 
 
 # 二.相关命令：
