@@ -58,11 +58,11 @@ rpm -e cyrus-sasl-ldap
 
 解决办法是：查找资料后发现，该错误应该有由于安装了cyrus-sasl-sql套件导致的：
 
-# rpm -qa|grep cyrus-sasl-sql
+rpm -qa|grep cyrus-sasl-sql
 cyrus-sasl-sql-2.1.19-5.EL4.1AX
 当安装该套件的时候，启动cyrus-sasl就会调用该库文件。但由于我并没有配置使用它，所以就报一个ERROR等级的信息咯。
 解决办法好简单，卸载即可：
-# rpm -e cyrus-sasl-sql
+rpm -e cyrus-sasl-sql
 
 ### qa3:auxpropfunc error invalid parameter supplied
 
