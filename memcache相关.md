@@ -56,6 +56,27 @@ configure: error: Failed to locate the library containing sasl_server_init
 
 可以查看当前的SASL用户:sasldblistusers2
 
+### qa1:启动memcached,/var/log/messages日志报错：ldapdb_canonuser_plug_init() failed in sasl_canonuser_add_plugin(): invalid parameter supplied
+
+rpm -e cyrus-sasl-ldap
+
+### qa2:sql_select option missing;
+
+解决办法是：查找资料后发现，该错误应该有由于安装了cyrus-sasl-sql套件导致的：
+
+# rpm -qa|grep cyrus-sasl-sql
+cyrus-sasl-sql-2.1.19-5.EL4.1AX
+当安装该套件的时候，启动cyrus-sasl就会调用该库文件。但由于我并没有配置使用它，所以就报一个ERROR等级的信息咯。
+解决办法好简单，卸载即可：
+# rpm -e cyrus-sasl-sql
+
+### qa3:auxpropfunc error invalid parameter supplied
+
+则应该是cyrus-sasl-ldap的问题，若并没有使用ldap，而安装了该包的话，postfix就会报类似的信息。卸载它吧。
+
+http://www.blog.chinaunix.net/uid-447479-id-3812253.html
+
+
 ## (2).安装memcache：
 
 ### 2.1.在 http://memcached.org/ 下载memcached
@@ -70,5 +91,8 @@ make
 
 make install  
 
+# (3).相关命令：
 
+## 3.1.启动memcached:
+/opt/blueix/memcached/bin/memcached -d -m 1000 -u zl -S -p 11211 -c 1500 -P /opt/blueix/run/memcached1.pid
 
