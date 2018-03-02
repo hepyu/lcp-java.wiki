@@ -11,3 +11,11 @@ redhat基础上的具体版本，如centos等。
 dist: nc -l 30976 > xxx
 
 source: nc host 30976 < xxx
+
+## 3.安装locate包
+
+yum -y install mlocate
+
+updatedb
+
+locate filename
