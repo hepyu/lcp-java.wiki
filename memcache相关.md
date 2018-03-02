@@ -136,10 +136,6 @@ bmemcached.exceptions.MemcachedException: Code: 32 Message: Auth failure.
 
 ## (3).安装memcache：这个不写了，套路。
 
-make  
-
-make install  
-
 ## (4).很坑的坑：
 
 ### 4.1.sasl添加的认证用户有两个密码，千万不要搞混。
