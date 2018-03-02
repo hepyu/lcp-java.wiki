@@ -22,13 +22,7 @@ rpm -qa | grep sasl
 5.cyrus-sasl-gssapi-2.1.23-8.el6.i686  
 6.cyrus-sasl-md5-2.1.23-8.el6.i686  
 
-我的是(阿里云亲测)：
-1.cyrus-sasl-2.1.23-13.el6_3.1.x86_64
-2.cyrus-sasl-plain-2.1.23-13.el6_3.1.x86_64
-3.cyrus-sasl-lib-2.1.23-13.el6_3.1.x86_64
-
 查看密码验证机制,输入:saslauthd -v  
-我的是(阿里云亲测)：
 saslauthd 2.1.23
 authentication mechanisms: getpwent kerberos5 pam rimap shadow ldap
 
@@ -45,14 +39,14 @@ authentication mechanisms: getpwent kerberos5 pam rimap shadow ldap
 若提示失败：0: NO "authentication failed"，需要开启allow_saslauthd_read_shadow：
 setsebool -P allow_saslauthd_read_shadow 1
 
-**有可能提示：setsebool:  SELinux is disabled. 说明selinux被关闭了，需要打开：vi /etc/selinux/config更改为：SELINUX=1，必须重启linux，不重启是没办法立刻开启selinux的。
+**有可能提示：setsebool:  SELinux is disabled. 说明selinux被关闭了，需要打开：vi /etc/selinux/config更改为：SELINUX=1，必须重启linux，不重启是没办法立刻开启selinux的。这个慎重搞，不到万不得以别玩重启机器。
 
 再次testsaslauthd –u testmemuser –p pwd提示：0: OK "Success."。
 
 要能够使用SASL服务应要确保有cyrus-sasl-devel和cyrus-sasl-lib两个包，如果缺少这两个包，在安装带—enable-sasl参数的Memcached时会有错误提示：
 configure: error: Failed to locate the library containing sasl_server_init
 
-最终生成的DB文件在/etc/下:-rw-r—– 1 root root 12288 Mar  6 11:52 /etc/sasldb2
+最终生成的DB文件在/etc/下:-rw-r—– 1 root root 12288 Mar  6 11:52 /etc/sasldb2，如果sasl启动有问题，注意这个文件的权限。
 
 可以查看当前的SASL用户:sasldblistusers2
 
@@ -78,7 +72,7 @@ http://www.blog.chinaunix.net/uid-447479-id-3812253.html
 
 ## (2).如何验证memcached-sasl生效：
 
-用python，java太重，php太坑。
+用python，java太重，php太坑。调试类，辅助类，建议最好用python，省事&快。
 
 使用python的bmemcached插件，安装：pip install python-binary-memcached。如果提示pip版本低，用pip install --upgrade pip先升级。
 
@@ -94,7 +88,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 >>> import bmemcached
 
->>> mc = bmemcached.Client('127.0.0.1:11211', 'zl', '111111')
+>>> mc = bmemcached.Client('127.0.0.1:11211', 'zl', '111111')   //注意这里的111111是用saslauthd配置时的密码
 
 >>> print mc.set('k1', 'v1')
 
@@ -154,8 +148,25 @@ make
 
 make install  
 
-# (3).相关命令：
+## (4).很坑的坑：
 
-## 3.1.启动memcached:
+### 4.1.sasl添加的认证用户有两个密码，千万不要搞混。
+
+为memcache-sasl添加专有认证用户：saslpasswd2 -a memcached -c testmemuser   要求输入密码，比如:pwd-mem-sasl,这个密码是给memcache-client用的，比如python-client, java-client, 用户名是testmuser（这个用户必须是服务器存在的）
+
+检查认证用户的sasl机制是否增加成功：testsaslauthd –u testmemuser –p pwd-sys，这个pwd-sys是服务器系统用户testmemuser在这台机器的密码，是操作服务器用的。两回事。
+
+### 4.2.在环境解决后，我们可能会在memcache服务端看到如下报错（memcached启动时加-vvv看详细日志）
+
+authenticated() in cmd 0x01 is false
+
+>38 Writing an error: Auth failure.
+
+这个是正常的，他是telnet-client，或者python-client等非认证访问时报的。那个 "cmd 0x01" 就是client传递过来的命令。这个很容易误认为memcached-sasl环境问题。
+
+
+# 二.相关命令：
+
+## (1).启动memcached:
 /opt/blueix/memcached/bin/memcached -d -m 1000 -u zl -S -p 11211 -c 1500 -P /opt/blueix/run/memcached1.pid
 
