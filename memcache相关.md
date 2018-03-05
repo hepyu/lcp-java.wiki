@@ -165,6 +165,6 @@ authenticated() in cmd 0x01 is false
 
 # 二.相关命令：
 
-## (1).启动memcached:
+## (1).启动memcached-sasl认证:
 /opt/blueix/memcached/bin/memcached -d -m 1000 -u zl -S -p 11211 -c 1500 -P /opt/blueix/run/memcached1.pid
 
