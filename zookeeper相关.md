@@ -6,6 +6,12 @@
 
 ## 2.1.创建节点锁：
 
+watch机制下：
+true==(keeperState.SyncConnected==watchedEvent.getEvent()&&EventType.None==watchedEvent.getEvent().getType())
+client与zk处于状态KeeperState. SyncConnected下时，会收到通知EventType.None，这两个同时满足说明zk连接成功。
+
+zk.create("/NEED_SCHEDULE", "NEED_SCHEDULE".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.EPHEMERAL)
+
 创建锁节点时有两个参数需要注意：
 
 Ids.OPEN_ACL_UNSAFE：将所有ADMIN之外的权限授予每个人。如果用CREATOR_ALL_ACL表示所有权限赋予，在某些zookeeper版本会报错
@@ -19,7 +25,7 @@ Zk.create和这两个参数保证这样的原则：
 
 2.保证当执行定时任务所在节点服务不可用时，其他节点会通过抢锁竞争重启一个新的定时任务：因为服务不可用意味着zk连接也断掉，zk断掉时，定时任务所节点会自动删除(CreateMode.EPHEMERAL保证)，让出锁给其他服务节点竞争。
 
-## CreateMode
+CreateMode
 
 PERSISTENT：创建后只要不删就永久存在
 
