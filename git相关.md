@@ -126,3 +126,7 @@ git tag
 15.git rebase
 
 参考好文：http://blog.csdn.net/hudashi/article/details/7664631
+
+16.删除本地分支：
+
+git branch -d <BranchName>
