@@ -122,3 +122,7 @@ tag -p up_user -n express_bug
 14.列出当前工程所有tag
 
 git tag
+
+15.git rebase
+
+参考好文：http://blog.csdn.net/hudashi/article/details/7664631
