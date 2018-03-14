@@ -19,3 +19,6 @@ yum -y install mlocate
 updatedb
 
 locate filename
+
+## 4.上传：
+rz -be   防止文件过大上不去
