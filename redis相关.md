@@ -149,6 +149,6 @@ gem install redis
 
 auth password
 
-### 4>.
+### 4>.列出当前的活跃频道 例如PUBSUB CHANNELS
 
 pubsub channels
