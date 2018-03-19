@@ -144,3 +144,11 @@ gem install redis
 ### 2>.检查此实例状态
 
 ./redis-trib.rb check localhost:7001   redis-trib.rb在redis安装源码路径下的src中。
+
+### 3>.redis认证登陆
+
+auth password
+
+### 4>.
+
+pubsub channels
