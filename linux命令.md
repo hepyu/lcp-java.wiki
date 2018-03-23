@@ -22,3 +22,7 @@ locate filename
 
 ## 4.上传：
 rz -be   防止文件过大上不去
+
+## 5.查询本机外网地址
+
+curl ifconfig.me
