@@ -30,3 +30,7 @@ curl ifconfig.me
 ## 6.按照行数查询日志
 
 sed -n '588367,588400p' xx.log
+
+## 7.find
+
+find . -type f ! -name '.*'| xargs grep "xxx"
