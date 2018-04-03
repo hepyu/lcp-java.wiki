@@ -27,4 +27,6 @@ rz -be   防止文件过大上不去
 
 curl ifconfig.me
 
+## 6.按照行数查询日志
+
 sed -n '588367,588400p' xx.log
