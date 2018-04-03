@@ -26,3 +26,5 @@ rz -be   防止文件过大上不去
 ## 5.查询本机外网地址
 
 curl ifconfig.me
+
+sed -n '588367,588400p' xx.log
