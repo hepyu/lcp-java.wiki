@@ -130,3 +130,7 @@ git tag
 16.删除本地分支：
 
 git branch -d <BranchName>
+
+17.舍弃本地修改：
+
+git reset --hard HEAD
