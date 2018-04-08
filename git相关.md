@@ -138,3 +138,7 @@ git reset --hard HEAD
 18.更新远程分支到本地分支
 
 git pull origin remote_branch_name:local_branch_name
+
+19.下载远程分支到本地
+
+git fetch origin remote_branch_name:local_branch_name
