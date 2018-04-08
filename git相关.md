@@ -134,3 +134,7 @@ git branch -d <BranchName>
 17.舍弃本地修改：
 
 git reset --hard HEAD
+
+18.更新远程分支到本地分支
+
+git pull origin remote_branch_name:local_branch_name
