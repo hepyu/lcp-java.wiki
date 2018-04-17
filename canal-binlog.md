@@ -1,11 +1,11 @@
 
-二.canal-server配置
+# 二.canal-server配置
 
 canal-server要和mysql实例在同一台机器。
 
-(1).canal.properties主要配置项
+## (1).canal.properties主要配置项
 
-1.canal-server实例自身配置
+### 1.canal-server实例自身配置
 
 canal.id= 1234       //canal-server模拟自己是mysql-slave, 这个id相当于mysql-slaveId，要保持同master所有的slaves中不同的slaveId。
 
@@ -13,7 +13,7 @@ canal.ip=            //不需要配置
 
 canal.port= 11111    //异地canal-client调用canal-server时，使用的canal-server本地的port号设置。如果当前机器有多个canal-server，要配置不同的port。
 
-2.binlog过滤内容相关的配置：
+### 2.binlog过滤内容相关的配置：
 
 canal.instance.filter.druid.ddl = true    //true:过滤ddl,ddl不要自动搞。
 
@@ -27,8 +27,6 @@ canal.instance.filter.table.error = true    //是否忽略表解析异常  true�
 
 canal.instance.filter.rows = false      //新增rows过滤，用于仅订阅除rows以外的数据   要使用默认制(false)，使用mysql-binlog的row方式。
 
-3.ha相关配置：
+### 3.ha相关配置：
 
-待考虑：
-
-canal-server要和mysql实例在同一台机器。
+是否使用待考虑。
