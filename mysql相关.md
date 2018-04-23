@@ -392,3 +392,7 @@ quit;
 4.1.查询某个数据库的table数量.
 
 SELECT count(TABLE_NAME) FROM information_schema.TABLES WHERE TABLE_SCHEMA='databaseName';
+
+4.2.查看binlog位置：
+
+show variables like 'log_%';
