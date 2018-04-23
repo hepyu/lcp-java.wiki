@@ -30,3 +30,9 @@ canal.instance.filter.rows = false      //新增rows过滤，用于仅订阅除r
 ### 3.ha相关配置：
 
 是否使用待考虑。
+
+# 三.canal源码：
+
+1.canal解析binlog的类
+
+LogEventConvert(基于Linux log-event).parse(LogEvent logEvent, boolean isSeek)   logEvent->Entry(canal里的标准)
