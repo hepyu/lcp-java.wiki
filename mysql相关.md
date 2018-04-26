@@ -404,3 +404,7 @@ mysqld --verbose --help |grep -A 1 'Default options'
 Default options are read from the following files in the given order:
 
 /etc/my.cnf /etc/mysql/my.cnf /usr/local/mysql/etc/my.cnf ~/.my.cnf 
+
+4.4.查看mysql的server_id：
+
+show variables like 'server_id'; 
