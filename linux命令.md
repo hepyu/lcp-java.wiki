@@ -34,3 +34,7 @@ sed -n '588367,588400p' xx.log
 ## 7.find
 
 find . -type f ! -name '.*'| xargs grep "xxx"
+
+## 8.查看端口是否通
+
+ssh -v -p3306 10.102.0.27
