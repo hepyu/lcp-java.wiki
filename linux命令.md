@@ -60,3 +60,7 @@ ssh -v -p3306 10.102.0.27
 :s#str1/#str2/# 替换当前行第一个str1/ 为str2/
 
 :%s+/str11/str12/+/str21/str22+ （使用+ 来 替换 / ）： /str11/str12/替换成/str21/str22/
+
+## 10.mkdir
+
+一次建立多个文件夹：mkdir {binlog,data,redolog,relaylog,tmp,undolog}
