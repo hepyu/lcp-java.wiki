@@ -64,3 +64,7 @@ ssh -v -p3306 10.102.0.27
 ## 10.mkdir
 
 一次建立多个文件夹：mkdir {binlog,data,redolog,relaylog,tmp,undolog}
+
+## 11.修改文件归属用户
+
+chown -R blueset.blueset dir
