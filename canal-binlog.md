@@ -46,3 +46,13 @@ LogEventConvert(基于Linux log-event).parse(LogEvent logEvent, boolean isSeek) 
 https://blog.csdn.net/J_bean/article/details/80027705
 
 https://github.com/alibaba/canal/issues/494#issuecomment-372236518
+
+com.alibaba.druid.sql.parser.ParserException: syntax error, error in :'XX') …  
+
+引起这个问题的原因是创建表的SQL语句中有“)”。根本原因是canal依赖的druid版本的问题。
+
+目前的解决办法如下。在conf/canal.properties文件里，将如下所示的一行配置信息注释掉，然后重启就好了。
+
+#canal.instance.tsdb.spring.xml=classpath:spring/tsdb/h2-tsdb.xml      
+
+真特么坑比！
