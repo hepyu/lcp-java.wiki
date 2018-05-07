@@ -36,3 +36,13 @@ canal.instance.filter.rows = false      //新增rows过滤，用于仅订阅除r
 1.canal解析binlog的类
 
 LogEventConvert(基于Linux log-event).parse(LogEvent logEvent, boolean isSeek)   logEvent->Entry(canal里的标准)
+
+# 四.各种问题：
+
+1.使用canal 1.0.25，启动canal服务端时或更新数据库数据时，canal服务端报错
+
+参考：
+
+https://blog.csdn.net/J_bean/article/details/80027705
+
+https://github.com/alibaba/canal/issues/494#issuecomment-372236518
