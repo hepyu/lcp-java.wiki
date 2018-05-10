@@ -256,7 +256,7 @@ Kafka的运行架构如下图，各组件之间通过TCP协议通信：
 
 5.1.创建topic：
 
-./kafka-topics.sh  --create --zookeeper zk1:2181,zk2:2181,zk3:2181/xxx --topic nick-name-modify --partitions 6 --replication-factor 1
+./kafka-topics.sh  --create --zookeeper zk1:2181,zk2:2181,zk3:2181 --topic nick-name-modify --partitions 6 --replication-factor 1
 
 xxx是kafka的server.properties中指定的路径。
 
