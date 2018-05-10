@@ -264,4 +264,6 @@ xxx是kafka的server.properties中指定的路径。
 
 ./kafka-topics.sh --delete --zookeeper zk1:2181,zk2:2181,zk3:2181 --topic syncFriend
 
-5.3.
+5.3.list all topics
+
+./kafka-topics.sh --list --zookeeper localhost:2181
