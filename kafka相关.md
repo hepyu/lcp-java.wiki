@@ -271,3 +271,7 @@ xxx是kafka的server.properties中指定的路径。
 5.4.list all topics 详细信息
 
 ./kafka-topics.sh --describe --zookeeper localhost:2181
+
+5.5.控制台接收消息：
+
+./kafka-console-consumer.sh --zookeeper  localhost:2181  --from-beginning --topic topic
