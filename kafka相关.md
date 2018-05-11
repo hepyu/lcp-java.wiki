@@ -279,3 +279,7 @@ xxx是kafka的server.properties中指定的路径。
 5.6.查看消息：
 
 ./kafka-console-consumer.sh --zookeeper  localhost:2181  --from-beginning --topic topic
+
+5.7.查看kafka指定topic的指定brokerlist的offset
+
+./kafka-simple-consumer-shell.sh --print-offsets  --broker-list 10.102.0.28:9092 --topic dataFerryMysqlTopic
