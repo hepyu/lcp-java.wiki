@@ -2,7 +2,7 @@
 
 ## 2.1.sendfile
 
-nginx配置：sendfile       on;
+nginx配置：sendfile       on;    **必须配置。**
 
 现在流行的web 服务器里面都提供 sendfile 选项用来提高服务器性能，那到底 sendfile是什么，怎么影响性能的呢？sendfile实际上是 Linux2.0+以后的推出的一个系统调用，web服务器可以通过调整自身的配置来决定是否利用 sendfile这个系统调用。先来看一下不用 sendfile的传统网络传输过程：
 
