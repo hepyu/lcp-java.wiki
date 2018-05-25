@@ -39,6 +39,8 @@ sendfile(socket,file, len);
 
 配置代理服务器，nginx接收到请求后转发到代理服务器，由代理服务器将请求转向目的服务器。
 
+参考URL:https://blog.csdn.net/leidengyan/article/details/46504683
+
 场景：一些变态业务场景(两个网络环境不允许tcp,http协议)，代理服务器截取请求后，不转发，而是将报文再次打包通过别的方式（ftp或专用通道）传到目的服务器，目的服务器处理完再用同样的方式(ftp或专用通道)返回，然后传给代理服务器。对代理服务器负载能力有要求。
 
 server {  
@@ -70,4 +72,5 @@ server {
 #deny all;  
 }  
 }  
+
 
