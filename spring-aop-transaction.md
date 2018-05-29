@@ -52,18 +52,6 @@
 							 method="afterReturning"/>
 	  </aop:aspect>
 
-      <!-- 性能拦截器 -->
-
-      <aop:aspect ref="simpleProfiler">
-
-         <aop:pointcut id="profileCut"
-                    expression="execution(* com.xx.yy.server.dao.mybatis.*.*(..))||execution(* com.xx.yy.server.service.impl.*.*(..))||execution(* com.xx.yy.server.service.remoteimpl.*.*(..))||execution(* com.xx.yy.server.manager.*.*(..))"/>
-
-         <aop:around pointcut-ref="profileCut"
-                  method="profile"/>
-
-      </aop:aspect>
-
 </aop:config>
 
 	<!-- 事务管理器配置, 使用jdbc事务 -->
