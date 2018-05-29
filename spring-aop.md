@@ -1,6 +1,6 @@
 1.excution语法记录：
 
-execution(* com.sample.service.impl..*.*(..))
+execution(* com.sample.service.impl.. * . * (..))
 
 解释如下：
 
