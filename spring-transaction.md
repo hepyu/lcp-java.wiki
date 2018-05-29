@@ -65,3 +65,17 @@
       </aop:aspect>
 
 </aop:config>
+
+	<!-- 事务管理器配置, 使用jdbc事务 -->
+
+	<bean id="transactionManager"
+		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+		
+		<property name="dataSource" ref="dataSource" />
+		
+	</bean>
+
+	<!-- 使用annotation定义事务 -->
+	
+	<tx:annotation-driven transaction-manager="transactionManager"
+		proxy-target-class="true" />
