@@ -287,3 +287,6 @@ xxx是kafka的server.properties中指定的路径。
 5.8.查看kafka消费进度
 
 ./kafka-run-class.sh kafka.tools.ConsumerOffsetChecker
+
+5.9.控制台发送消息：
+bin/kafka-console-producer.sh --broker-list  192.168.197.170:9092,192.168.197.171: 9092    --topic test  < logfile
