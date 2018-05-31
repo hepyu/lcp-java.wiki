@@ -283,3 +283,7 @@ xxx是kafka的server.properties中指定的路径。
 5.7.查看kafka指定topic的指定brokerlist的offset
 
 ./kafka-simple-consumer-shell.sh --print-offsets  --broker-list 10.102.0.28:9092 --topic dataFerryMysqlTopic
+
+5.8.查看kafka消费进度
+
+./kafka-run-class.sh kafka.tools.ConsumerOffsetChecker
