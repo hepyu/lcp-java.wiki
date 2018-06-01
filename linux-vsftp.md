@@ -22,7 +22,7 @@ vim /etc/vsftpd/vsftpd.conf
 
 加入配置项：
 
-# 禁止匿名登录
+#禁止匿名登录
 
 anonymous_enable=NO
 
@@ -30,39 +30,39 @@ anon_upload_enable=YES
 
 anon_other_write_enable=YES
 
-# # 启用本地用户
+##启用本地用户
 
 local_enable=YES
 
-# # 虚拟用户使用本地用户权限
+##虚拟用户使用本地用户权限
 
 virtual_use_local_privs=YES
 
-# # 可写
+##可写
 
 write_enable=YES
 
-# # PAM配置
+##PAM配置
 
 pam_service_name=vsftpd
 
-# # 启用虚拟用户
+##启用虚拟用户
 
 guest_enable=YES
 
-# # 用户后缀: 配合下面local_root使用，将会用登录的用户名替换掉$USER
+##用户后缀: 配合下面local_root使用，将会用登录的用户名替换掉$USER
 
 #user_sub_token=$USER
 
-# # 根目录
+##根目录
 
 local_root=/data/aa/bb  #程序里的访问ftp的根
 
-# # 启用chroot，登录后会被定位到指定根目录
+##启用chroot，登录后会被定位到指定根目录
 
 chroot_local_user=YES
 
-# # 将所有的用户和组显示为ftp
+##将所有的用户和组显示为ftp
 
 hide_ids=YES
 
