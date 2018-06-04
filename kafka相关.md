@@ -258,6 +258,8 @@ Kafka的运行架构如下图，各组件之间通过TCP协议通信：
 
 ./kafka-topics.sh  --create --zookeeper zk1:2181,zk2:2181,zk3:2181 --topic nick-name-modify --partitions 6 --replication-factor 1
 
+zookeeper指定用IP,kafka命令行使用时也要用IP，两者要保持一致，否则提示broker不存在.
+
 xxx是kafka的server.properties中指定的路径。
 
 5.2.删除kafka：
