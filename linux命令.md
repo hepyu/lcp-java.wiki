@@ -68,3 +68,7 @@ ssh -v -p3306 10.102.0.27
 ## 11.修改文件归属用户组和用户
 
 chown -R groupname.username dir
+
+## 12.按照内存占用进行进程排序
+
+ps auxw --sort=rss
