@@ -4,7 +4,7 @@
 
 wget http://erlang.org/download/otp_src_21.0.tar.gz
 
-./configure --prefix=/usr/local/erlang210 --with-ssl=/usr/local/openssl/
+./configure --prefix=/usr/local/erlang210
 
 make
 
