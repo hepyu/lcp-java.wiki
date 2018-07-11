@@ -72,3 +72,7 @@ chown -R groupname.username dir
 ## 12.按照内存占用进行进程排序
 
 ps auxw --sort=rss
+
+## 13.开放端口
+
+iptables -A INPUT -ptcp --dport 25672 -j ACCEPT
