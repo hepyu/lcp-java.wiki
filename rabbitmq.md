@@ -6,7 +6,11 @@ https://raw.githubusercontent.com/hepyu/tech-docs/master/jdk/centos7-6.5-6.4安�
 rabbitmq：
 https://github.com/hepyu/tech-docs/blob/master/rabbitmq/rabbitmq安装指南.docx
 
-# (2).QA
+# (2).基本命令
+
+https://github.com/hepyu/tech-docs/blob/master/rabbitmq/rabbit基本命令.txt
+
+# (3).QA
 
 https://github.com/hepyu/tech-docs/blob/master/rabbitmq/rabbitmq-qa.txt
 
