@@ -99,6 +99,7 @@ java -Djava.awt.headless=true -Djava.net.preferIPv4Stack=true -server -Xmx2g -Xm
 
 代码跟踪：生成ByteBuffer的时候调用了allication方法，按下面一步接一步的调用，可以看到System.gc()。
 
+(2).java -Xms2048m -Xmx2048m -XX:NewRatio=3 -XX:SurvivorRatio=4 -XX:MaxTenuringThreshold=4 -XX:TargetSurvivorRatio=90 -XX:+PrintTenuringDistribution -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -cp aa.jar com.server.Server
 
 
 
