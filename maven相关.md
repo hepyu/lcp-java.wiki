@@ -47,3 +47,7 @@ mvn -N versions:update-child-modules
 # (4).Alternatively, if you host your own repository you can deploy the file there:
     
 mvn deploy:deploy-file -DgroupId=com.mysql -DartifactId=mysql-connector-java -Dversion=5.1.15 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+# (5).QA
+
+## 1.pom.xml的version不要用变量，用常量，否则mvn install, package可能会有问题。maven的插件兼容性有问题，会有提示或error.
