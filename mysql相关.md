@@ -536,3 +536,8 @@ character_set_server=utf8
 init_connect='SET NAMES utf8'
 
 重新启动mysql服务，查看数据库默认编码如下所示：
+
+如果出现如下类似问题：到http://rpm.pbone.net/index.php3去找对应文件下载安装
+
+Error: Package: 2:postfix-2.6.6-8.el6.x86_64 (@base)
+           Requires: libmysqlclient.so.16(libmysqlclient_16)(64bit)
