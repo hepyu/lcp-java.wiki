@@ -1,3 +1,6 @@
+centos6的mysql5.7.rpm
+wget dev.mysql.com/get/mysql-community-release-el6-5.noarch.rpm
+
 # (1).mysql安装：
 
 采用yum install简单安装方式。
