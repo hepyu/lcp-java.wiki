@@ -5,11 +5,13 @@ vim /etc/ssh/sshd_config
 找到下面两行
 
 ClientAliveInterval 0
+
 ClientAliveCountMax 3
 
 去掉注释，改成
 
 ClientAliveInterval 30
+
 ClientAliveCountMax 86400
 
 这两行的意思分别是
