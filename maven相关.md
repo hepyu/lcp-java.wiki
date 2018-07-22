@@ -22,6 +22,8 @@ mvn -Dmaven.test.skip=true package source:jar deploy -DaltDeploymentRepository=n
 
 mvn eclipse:eclipse -Pgudong-all -U
 
+mvn versions:set -DnewVersion=xxx
+
 # (4).Alternatively, if you host your own repository you can deploy the file there:
     
 mvn deploy:deploy-file -DgroupId=com.mysql -DartifactId=mysql-connector-java -Dversion=5.1.15 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
