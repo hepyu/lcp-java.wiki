@@ -7,31 +7,31 @@ git config --global user.name name
 
 # (1).流程：
 
-## 1.1.git pull origin dev（更新本地代码）-> 
+ 1.1.git pull origin dev（更新本地代码）-> 
 
-## 1.2.git branch dev_fun_name（本地建立本地分支用于开发新代码） -> 
+ 1.2.git branch dev_fun_name（本地建立本地分支用于开发新代码） -> 
 
-## 1.3.begin to devlope（开始开发）-> 
+ 1.3.begin to devlope（开始开发）-> 
 
-## 1.4.merge dev_fun_name to local dev（开发完成后将本地分支merge到本地dev） -> 
+ 1.4.merge dev_fun_name to local dev（开发完成后将本地分支merge到本地dev） -> 
 
-## 1.5.git add . ; git commit -a -m "xxx"; （提交到本地）->
+ 1.5.git add . ; git commit -a -m "xxx"; （提交到本地）->
 
-## 1.6.git pull origin dev（重新更新最新的远程dev code到本地）->
+ 1.6.git pull origin dev（重新更新最新的远程dev code到本地）->
 
-## 1.7.git status; git checkout xxx; （pull后如果有冲突要解决，如果有不是自己改动过的code需要用checkout踢出）->
+ 1.7.git status; git checkout xxx; （pull后如果有冲突要解决，如果有不是自己改动过的code需要用checkout踢出）->
 
-## 1.8.push local dev to gerrit（将本地dev code提交到gerrit让第三人review）-> 
+ 1.8.push local dev to gerrit（将本地dev code提交到gerrit让第三人review）-> 
 
-## 1.9.complete review code（第三人在gerrit上review通过后标识cr,v）-> 
+ 1.9.complete review code（第三人在gerrit上review通过后标识cr,v）-> 
 
-## 1.10.auto push to dev（只有当code在gerrit上review通过后，code才会被gerrit自动push到origin dev） ->
+ 1.10.auto push to dev（只有当code在gerrit上review通过后，code才会被gerrit自动push到origin dev） ->
 
-## 1.11.git tag（对远程origin dev code打包） -> 
+ 1.11.git tag（对远程origin dev code打包） -> 
 
-## 1.12.give tag-name to qa to test（将远程的tag包名提供给qa，部署到stage环境测试）->
+ 1.12.give tag-name to qa to test（将远程的tag包名提供给qa，部署到stage环境测试）->
 
-## 1.13.stage测试通过后上线。
+ 1.13.stage测试通过后上线。
 
 
 # (2).git 命令:
