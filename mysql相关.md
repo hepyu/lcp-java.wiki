@@ -2,6 +2,8 @@ centos6的mysql5.7.rpm
 wget dev.mysql.com/get/mysql-community-release-el6-5.noarch.rpm
 
 手动安装指定版本参照：
+https://www.cnblogs.com/jimboi/p/6405560.html（靠谱）
+
 https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/
 
 # (1).mysql安装：
