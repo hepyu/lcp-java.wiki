@@ -1,3 +1,7 @@
+我使用的安装方式(mysql8)：https://github.com/hepyu/tech-docs/blob/master/mysql/mysql8%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C.docx
+
+吐槽一下，mysql的sql规范真特么多变。
+
 centos6的mysql5.7.rpm
 wget dev.mysql.com/get/mysql-community-release-el6-5.noarch.rpm
 
