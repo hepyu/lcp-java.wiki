@@ -80,3 +80,7 @@ iptables -A INPUT -ptcp --dport 25672 -j ACCEPT
 ## 14.递归当前目录搜索指定字符串并且替换
 
 grep -Ilr 3306 ./ | xargs -n1 -- sed -i 's/root:password/real_user:real_password/g'
+
+特殊字符需要\转义
+
+grep -Ilr 3306 ./ | xargs -n1 -- sed -i 's/\?/\?allowNativePasswords=true\&/g'
