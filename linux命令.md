@@ -76,3 +76,7 @@ ps auxw --sort=rss
 ## 13.开放端口
 
 iptables -A INPUT -ptcp --dport 25672 -j ACCEPT
+
+## 14.递归当前目录搜索指定字符串并且替换
+
+grep -Ilr 3306 ./ | xargs -n1 -- sed -i 's/root:password/real_user:real_password/g'
