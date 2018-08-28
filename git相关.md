@@ -146,3 +146,7 @@ git fetch origin remote_branch_name:local_branch_name
 ## 20.查看远程的tags
 
 git ls-remote --tags
+
+## 21.拉取远程tag到本地
+
+git fetch --tags origin refs/tags/v3.2.6:localhost_tag_v3.2.6
