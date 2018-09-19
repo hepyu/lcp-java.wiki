@@ -150,3 +150,7 @@ git ls-remote --tags
 ## 21.拉取远程tag到本地
 
 git fetch --tags origin refs/tags/v3.2.6:localhost_tag_v3.2.6
+
+## 22.git clone指定分支：
+
+git clone -b branchName yourProject
